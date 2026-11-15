@@ -1,0 +1,213 @@
+{
+  "slug": "novonesis-commercial-analytics-manager-6af6",
+  "company": "Novonesis",
+  "role": "Commercial Analytics Manager",
+  "jobUrl": "https://novonesis.wd103.myworkdayjobs.com/Novonesis_Careers/job/Hrsholm-Gammel-Venlighedsvej/Commercial-Analytics-Manager_JR113929-1",
+  "created": "2026-11-15",
+  "headline": "Pricing and commercial analytics that FBB's pipeline reviews and management decisions actually run on.",
+  "pitch": "I'm a commercial analyst who builds the data, the models, and the dashboards, and then sits in the room where the decision gets made. At flyExclusive I report to the Chief Commercial Officer, run decision analytics on the concessions reps give in contracts, and shipped a Python competitive-pricing app that directly informed the 2026 pricing tables. At the start of H2 2026 I re-forecast sales for the rest of the year, and actuals have tracked much closer to my numbers than to the original plan. Since May 2026 I've also been interim manager of the retail sales team, about 20 reps doing roughly $10M a month, so pipeline health and conversion are numbers I use every week, not just report. I hold an M.S. in Data Science, write SQL and Python daily, and lived and worked in India for two years, so global and regional stakeholders across time zones feel familiar. I'm based in Raleigh, a short drive from your Franklinton site.",
+  "requirements": [
+    {
+      "need": "Turn commercial data into actionable insights embedded in commercial processes, performance reviews and management decision-making",
+      "evidence": "I present the most pressing priorities to flyExclusive's Chief Commercial Officer every month and run the retail performance dashboards leadership reviews. I run decision analytics on sales concessions in contracts to inform approval decisions. When sales leadership wanted to email the biggest list possible despite a \"Bad\" sender reputation, I made the data case for engaged, opted-in contacts only, won it, and open rates doubled. At TRANZACT I partnered with commercial and finance leadership and turned analysis into executive recommendations on acquisition and pipeline growth.",
+      "strength": "direct",
+      "proof": null
+    },
+    {
+      "need": "Support recurring pipeline reviews with insights on pipeline health, conversion, risks and opportunities",
+      "evidence": "As interim manager of flyExclusive's ~20-person retail sales team (~$10M a month) since May 2026, I run the team on the pipeline data I built: HubSpot Enterprise architecture, lifecycle stages, and lead routing that sends product leads to the reps most experienced selling them. My H2 2026 sales re-forecast has tracked actuals much closer than the original plan. I also work with the team that sells through charter brokers.",
+      "strength": "direct",
+      "proof": null
+    },
+    {
+      "need": "Advanced and predictive analytics: customer segmentation, pipeline analytics, statistical analysis and predictive modelling",
+      "evidence": "I built an LLM enrichment pipeline over about 500,000 CRM records that powers a lead-scoring model prioritizing high-value accounts (personalized outreach from it gets a 150% better response rate). At TRANZACT I built forecasting models and a structured A/B testing program for segmentation (50% test win rate, 30% CTR lift). My M.S. in Data Science covered machine learning; my capstone trained a CNN-BiLSTM benchmarked against XGBoost with a precision/recall/F1 evaluation framework.",
+      "strength": "direct",
+      "proof": {
+        "label": "PodFlow case study",
+        "href": "/#/project/podflow"
+      }
+    },
+    {
+      "need": "Own the dashboard suite (Power BI), KPI definitions and data quality, and decide what sits in FBB vs. enterprise platforms",
+      "evidence": "At flyExclusive I own the commercial data landscape: I consolidated ~300 CRM contact properties to 100 governed sources of truth, set up deduplication and Master Data Management, and run the ETL and daily jobs on Azure (Databricks at TRANZACT). I redesigned the retail performance dashboards and built conversational reporting used by the entire executive team and sales team. I've made the build-vs-platform call directly: I replaced Tableau and Airtable with tools I built. I've worked in Tableau and Power BI; most of my recent dashboarding has been outside Power BI, so I'd ramp on your suite first.",
+      "strength": "direct",
+      "proof": {
+        "label": "Shared definitions in code",
+        "href": "/#/project/utm-journeys"
+      }
+    },
+    {
+      "need": "Strengthen competitive and customer intelligence, translating internal and external signals into commercial implications",
+      "evidence": "I shipped a Python competitive-pricing web app for flyExclusive's sales team that analyzes competitor and market pricing; it directly informed the 2026 pricing tables and strategy. My attribution frameworks connect marketing activity to acquisition, retention, and high-value customer segments.",
+      "strength": "direct",
+      "proof": null
+    },
+    {
+      "need": "Develop new analytics capabilities, including AI use cases, and drive adoption across global, regional and enterprise teams",
+      "evidence": "AI in production is a large part of my job: the LLM enrichment and lead-scoring pipeline, AI proposal and agreement tools that save reps 1 to 2 hours per lead, and an ask-a-question reporting interface the executive team uses. I drive adoption myself: I onboarded 10 sales reps and 5 marketers to HubSpot and run biweekly office hours (a planned lesson, then open Q&A) for the sales team.",
+      "strength": "direct",
+      "proof": {
+        "label": "Resume Chat (grounded AI)",
+        "href": "/#/project/resume-chat"
+      }
+    },
+    {
+      "need": "Shape and drive the Commercial Analytics agenda, prioritizing initiatives with the highest commercial impact",
+      "evidence": "I set the build agenda for flyExclusive's commercial data: every initiative starts with a written requirements document and sign-off, I run the work in Microsoft Planner with named reviewers and deadlines, and I take the priority list to the Chief Commercial Officer monthly. I own a ~$500K-a-year marketing tools budget.",
+      "strength": "direct",
+      "proof": null
+    },
+    {
+      "need": "Master's in Business, Economics, Finance, Data Science, Mathematics or related; 4–8 years in Commercial Analytics, BI, Revenue Management or similar",
+      "evidence": "M.S. in Data Science (Eastern University, Dec 2025) and a statistics-focused B.A. in Psychology (NC State). About six years across marketing, CRM, and commercial analytics, most recently at flyExclusive (private aviation) and TRANZACT (insurance). Both businesses sell to individuals, so a B2B ingredients business with key accounts and regional teams would be new, and I'd spend my first weeks learning FBB's customers and pricing structures.",
+      "strength": "direct",
+      "proof": {
+        "label": "Full resume",
+        "href": "/#/resume"
+      }
+    },
+    {
+      "need": "Experience in an international, cross-functional organization with global and regional stakeholders",
+      "evidence": "My day-to-day stakeholders span sales, marketing, finance, and the executive team, plus an outside agency and, at TRANZACT, partner insurance carriers. I lived and worked in India from 2018 to 2020 alongside local colleagues and speak conversational Hindi. I haven't yet worked inside a global company with a Danish headquarters, and would plan around the Hørsholm time difference.",
+      "strength": "adjacent",
+      "proof": null
+    },
+    {
+      "need": "Snowflake, KNIME, SQL, Python or similar; curiosity for predictive methods and AI",
+      "evidence": "SQL daily for years (window functions, ETL) and Python (pandas, scikit-learn, PyTorch, XGBoost). Warehouses: Databricks, Azure, BigQuery, Postgres. I haven't used Snowflake or KNIME; the SQL transfers directly to Snowflake, and KNIME workflows map onto the pipelines I already build in code.",
+      "strength": "adjacent",
+      "proof": null
+    }
+  ],
+  "featured": [
+    {
+      "title": "From Attribution to Ad Spend",
+      "blurb": "How I turn conflicting numbers into one commercial decision: one definition of a conversion, models compared side by side, calibrated against lift tests, then budget moved in capped steps. Includes an interactive model.",
+      "href": "/#/project/attribution"
+    },
+    {
+      "title": "UTM Journey Tracker — live",
+      "blurb": "KPI definitions and data quality enforced in code: one controlled taxonomy, every record checked against it, failures counted by rule, and one grouping every view reads from.",
+      "href": "/#/project/utm-journeys"
+    },
+    {
+      "title": "PodFlow — predictive modelling end to end",
+      "blurb": "My M.S. capstone: a trained CNN-BiLSTM benchmarked against XGBoost, with an evaluation framework that showed exactly where the model fell short and what to tune next.",
+      "href": "/#/project/podflow"
+    }
+  ],
+  "experience": [
+    {
+      "org": "flyExclusive",
+      "role": "Senior Manager, Marketing Insights & CRM Analytics",
+      "dates": "Nov 2025 – Present",
+      "bullets": [
+        "Report to the Chief Commercial Officer; interim manager of the ~20-person retail sales team (~$10M/month) since May 2026, running pipeline and conversion on the data I built.",
+        "Shipped a Python competitive-pricing app that directly informed the 2026 pricing tables; run decision analytics on contract concessions to guide approvals.",
+        "Re-forecast H2 2026 sales in the financial plan; actuals have tracked much closer to the revision than to the original plan.",
+        "Built an LLM pipeline that enriched ~500K CRM records and powers a lead-scoring model for high-value accounts; personalized outreach got a 150% better response rate.",
+        "Own KPI definitions and data quality: consolidated ~300 CRM properties to 100 governed fields with MDM; built leadership dashboards and conversational reporting used by the full executive team."
+      ]
+    },
+    {
+      "org": "TRANZACT",
+      "role": "Sr. Data Analyst, CRM",
+      "dates": "May 2022 – Nov 2025",
+      "bullets": [
+        "Partnered with commercial and finance leadership on sales performance, attribution, and forecasting models, translating results into executive recommendations on acquisition and pipeline growth.",
+        "Ran a structured A/B testing program for segmentation and campaign optimization: 50% test win rate, 30% CTR improvement."
+      ]
+    },
+    {
+      "org": "American Kennel Club",
+      "role": "Email Marketing Associate",
+      "dates": "Apr 2021 – May 2022",
+      "bullets": [
+        "Built Tableau-driven audience insights and automated customer journeys with dynamic, segment-driven content."
+      ]
+    },
+    {
+      "org": "OnPoint",
+      "role": "Marketing Manager",
+      "dates": "Oct 2020 – Apr 2021",
+      "bullets": [
+        "Led lifecycle strategy and targeting across email and paid social, aligning C-suite stakeholders on data-driven execution."
+      ]
+    }
+  ],
+  "plan": [
+    {
+      "phase": "Days 1–30 · Learn the business and the numbers",
+      "items": [
+        "Meet the Pricing & Commercial Analytics team and the main FBB stakeholders (global, regional, enterprise) and collect the decisions each one needs data for.",
+        "Inventory the Power BI dashboard suite: which reports are used in performance and pipeline reviews, which KPI definitions differ between them, and where data quality breaks.",
+        "Sit in on the recurring pipeline reviews and baseline pipeline health, conversion, and forecast accuracy by region and segment."
+      ]
+    },
+    {
+      "phase": "Days 31–60 · A prioritized agenda",
+      "items": [
+        "Publish one set of signed-off KPI definitions, and a clear line on what lives in FBB versus enterprise platforms.",
+        "Propose a commercial analytics agenda ranked by commercial impact, and agree it with the Head of Pricing & Commercial Analytics.",
+        "Ship a first customer segmentation (value, growth, price realization) and a pipeline risk view to bring into the next pipeline review."
+      ]
+    },
+    {
+      "phase": "Days 61–90 · Insights into decisions",
+      "items": [
+        "Build a first predictive model on the pipeline (e.g. win likelihood or risk of slippage) and track its accuracy against actual outcomes.",
+        "Pilot one AI use case with a regional team, such as natural-language questions over the commercial data, and measure adoption.",
+        "Bring together competitive and customer signals into a recurring brief with clear commercial implications for the regions."
+      ]
+    }
+  ],
+  "resume": {
+    "title": "Commercial Analytics & Pricing Insights",
+    "summary": "Commercial analytics manager with 6 years turning sales, pricing, and customer data into decisions. At flyExclusive, reports to the Chief Commercial Officer, built the competitive-pricing analysis behind 2026 pricing, runs concession analytics and sales forecasting, and is interim manager of a 20-person, ~$10M/month sales team. Builds segmentation, lead scoring, and predictive models hands-on in SQL and Python; M.S. in Data Science.",
+    "skillGroups": [
+      {
+        "label": "Commercial Analytics",
+        "items": "Pipeline analytics, sales forecasting, pricing and concession analysis, competitive intelligence, customer segmentation, lead scoring, statistical analysis, A/B testing, KPI definitions, executive dashboards"
+      },
+      {
+        "label": "Data & BI",
+        "items": "SQL, Python (pandas, scikit-learn, XGBoost, PyTorch), Power BI, Tableau, Azure, Databricks, BigQuery, Postgres, ETL, data quality, MDM, HubSpot Enterprise, LLM pipelines, Claude Code"
+      }
+    ],
+    "projectsTitle": "Featured Project",
+    "projects": [
+      "podflow"
+    ],
+    "additional": [
+      {
+        "label": "Motivation",
+        "text": "This role combines what I enjoy most in my current job, pricing analysis and turning commercial data into decisions, inside a global business with a purpose I believe in. I'm based in Raleigh, near the Franklinton site."
+      },
+      {
+        "label": "International",
+        "text": "Lived and worked in India (2018–2020) with an international nonprofit; conversational Hindi."
+      }
+    ]
+  },
+  "skills": [
+    "Commercial analytics",
+    "Pipeline analytics",
+    "Pricing & concession analysis",
+    "Sales forecasting",
+    "Customer segmentation",
+    "Predictive modelling",
+    "SQL",
+    "Python",
+    "Power BI",
+    "KPI definitions",
+    "Data quality & MDM",
+    "Competitive intelligence",
+    "Lead scoring",
+    "Statistical analysis",
+    "Tableau",
+    "Databricks",
+    "LLM / AI use cases",
+    "Stakeholder adoption"
+  ]
+}
