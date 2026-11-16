@@ -1,0 +1,180 @@
+{
+  "slug": "rainforest-marketing-operations-manager-420c",
+  "company": "Rainforest",
+  "role": "Marketing Operations Manager",
+  "jobUrl": "https://jobs.ashbyhq.com/rainforest-pay/0e2a5c13-88f7-4972-be52-75f800ac78f8",
+  "created": "2026-11-16",
+  "headline": "AI research agents, account scoring, and a HubSpot you can trust, built by someone who already runs all three.",
+  "pitch": "I run marketing data operations at flyExclusive, and most of what this role asks for is what I do every week. I built an LLM pipeline wired straight into our CRM that enriched about 500,000 records and powers a lead-scoring model that ranks high-value accounts; outreach personalized from it got a 150% better response rate. I own our HubSpot Enterprise instance end to end: governance, deduplication, Master Data Management, ownership and routing rules, and a cut from about 300 contact properties to 100 governed ones. Since May 2026 I've also been interim manager of the ~20-rep retail sales team, so I build the prioritization models for people I actually manage. I work AI-native every day (Claude Code with MCP servers) and I'm based in Raleigh, on Eastern time.",
+  "requirements": [
+    {
+      "need": "Own account scoring, research, and tiering; build AI research agents that assess fit and estimate account value",
+      "evidence": "At flyExclusive I engineered an autonomous enrichment pipeline that connects LLM APIs directly to the CRM database. It has enriched about 500,000 records, generates personalized openers and subject lines, and powers a lead-scoring model that prioritizes high-value accounts for the sales team. Personalized outreach from it gets a 150% better response rate. I also built lead routing that sends product leads to the reps most experienced selling that product.",
+      "strength": "direct",
+      "proof": null
+    },
+    {
+      "need": "Keep HubSpot clean and trustworthy: deduplication, account ownership, data quality",
+      "evidence": "I led flyExclusive's HubSpot Enterprise transformation: governance (properties, required fields, ownership rules, lifecycle stages), deduplication workflows, identity resolution and Master Data Management. I consolidated ~300 contact properties into ~100 governed sources of truth, and I've used every hub in the Enterprise package.",
+      "strength": "direct",
+      "proof": null
+    },
+    {
+      "need": "Turn first- and third-party signals into an account prioritization model and measure coverage of target accounts",
+      "evidence": "My lead-scoring model combines CRM history with LLM-enriched data to rank accounts for reps. As interim manager of the ~20-rep retail sales team since May 2026, I run the team on that prioritization and see weekly where coverage is thin.",
+      "strength": "direct",
+      "proof": null
+    },
+    {
+      "need": "Demonstrated AI-native work: real workflows built with AI tools",
+      "evidence": "AI is how I build. I replaced Tableau and Airtable at flyExclusive with tools I built through agentic coding, shipped AI proposal and agreement tools that save reps 1–2 hours per lead, and built conversational reporting the whole executive team and sales team use. This site and its grounded chat were built the same way.",
+      "strength": "direct",
+      "proof": {
+        "label": "Resume Chat (grounded AI)",
+        "href": "/#/project/resume-chat"
+      }
+    },
+    {
+      "need": "Manage the GTM stack (HubSpot, Clay, Apollo); campaign tracking; leadership reporting",
+      "evidence": "I own a ~$500K-a-year marketing tools budget, manage the outside agency that buys our digital ads, and set up the website's tracking: Google Tag Manager, Meta Pixel and Conversions API, Google Ads conversions, and offline conversion uploads from CRM stages. I haven't used Clay or Apollo; my enrichment and sequencing have been custom LLM pipelines on HubSpot, so I'd learn them as tools for work I already do.",
+      "strength": "adjacent",
+      "proof": {
+        "label": "UTM Journey Tracker",
+        "href": "/#/project/utm-journeys"
+      }
+    },
+    {
+      "need": "3+ years hands-on in marketing ops, GTM ops, GTM engineering or RevOps at a B2B company",
+      "evidence": "About six years in marketing, CRM and data operations: TRANZACT (CRM data analyst, ~3.5 years) and flyExclusive (senior manager). Both sell to individuals rather than companies, so B2B account-based marketing (buying committees, intent signals) would be new. The underlying work, scoring, research, tiering and CRM hygiene, is the same.",
+      "strength": "adjacent",
+      "proof": {
+        "label": "Full resume",
+        "href": "/#/resume"
+      }
+    },
+    {
+      "need": "Systems thinking, strong data skills, and comfort working independently",
+      "evidence": "I write SQL and Python daily, run ETL and daily jobs on Azure (Databricks at TRANZACT), and hold an M.S. in Data Science. I write a requirements document and get sign-off before every build, then document the system so others can run it.",
+      "strength": "direct",
+      "proof": null
+    }
+  ],
+  "featured": [
+    {
+      "title": "UTM Journey Tracker — live",
+      "href": "/#/project/utm-journeys",
+      "blurb": "Campaign tracking done properly: one controlled UTM taxonomy, every landing checked against it, bad tags counted by rule, and one channel grouping every report reads."
+    },
+    {
+      "title": "Resume Chat — grounded AI",
+      "href": "/#/project/resume-chat",
+      "blurb": "A retrieval-grounded AI agent on this site, with an automated eval harness that checks it stays factual. The same discipline I apply to research agents."
+    },
+    {
+      "title": "From Attribution to Ad Spend",
+      "href": "/#/project/attribution",
+      "blurb": "How I turn conflicting channel numbers into one decision, with an interactive budget model."
+    }
+  ],
+  "experience": [
+    {
+      "org": "flyExclusive",
+      "role": "Senior Manager, Marketing Insights & CRM Analytics",
+      "dates": "Nov 2025 – Present",
+      "bullets": [
+        "Engineered an LLM enrichment pipeline wired to the CRM that enriched ~500K records and powers a lead-scoring model prioritizing high-value accounts; personalized outreach got a 150% better response rate.",
+        "Led a HubSpot Enterprise transformation: governance, ownership rules, lifecycle stages, deduplication and MDM; consolidated ~300 contact properties into ~100 governed fields.",
+        "Built lead routing that sends product leads to the reps most experienced selling them, with round robin for the rest; interim manager of the ~20-rep retail sales team since May 2026.",
+        "Shipped AI proposal and agreement tools saving reps 1–2 hours per lead, and replaced Tableau and Airtable with tools built through agentic coding.",
+        "Implemented GTM, Meta Pixel and Conversions API, Google Ads conversions and offline conversion uploads; built conversational reporting used by the full executive team."
+      ]
+    },
+    {
+      "org": "TRANZACT",
+      "role": "Sr. Data Analyst, CRM",
+      "dates": "May 2022 – Nov 2025",
+      "bullets": [
+        "Engineered CRM/ESP integrations (SQL, JSON REST APIs) syncing behavioral data into Iterable for 10+ lifecycle campaigns.",
+        "Ran multi-touch attribution and a structured A/B testing program: 50% test win rate, 30% CTR improvement."
+      ]
+    },
+    {
+      "org": "American Kennel Club",
+      "role": "Email Marketing Associate",
+      "dates": "Apr 2021 – May 2022",
+      "bullets": [
+        "Built Tableau-driven audience insights and automated customer journeys with dynamic, segment-driven email content."
+      ]
+    },
+    {
+      "org": "OnPoint",
+      "role": "Marketing Manager",
+      "dates": "Oct 2020 – Apr 2021",
+      "bullets": [
+        "Led lifecycle strategy and targeting across email and paid social, aligning C-suite stakeholders on data-driven execution."
+      ]
+    }
+  ],
+  "plan": [
+    {
+      "phase": "Days 1–30 · Learn the market and the stack",
+      "items": [
+        "Audit HubSpot: duplicate rate, ownership gaps, lifecycle-stage hygiene, and which fields scoring actually depends on.",
+        "Learn the target market of vertical software companies with sales and marketing, and how deals have been won.",
+        "Get hands-on with Clay and Apollo and map what each does in today’s workflow."
+      ]
+    },
+    {
+      "phase": "Days 31–60 · Scoring and research agents v1",
+      "items": [
+        "Ship a first account-scoring and tiering model from first- and third-party signals, with the reasoning visible to reps.",
+        "Build AI research agents for fit, buying-committee mapping and account value, with a small hand-checked set to measure accuracy.",
+        "Publish a coverage report: target accounts reached, untouched, and stalled by tier."
+      ]
+    },
+    {
+      "phase": "Days 61–90 · Trust and leverage",
+      "items": [
+        "Automate dedupe and ownership rules so HubSpot stays clean without manual sweeps.",
+        "Campaign tracking standards and one leadership dashboard everyone uses.",
+        "Document every system, and retune scoring against early pipeline outcomes."
+      ]
+    }
+  ],
+  "resume": {
+    "title": "Marketing Operations & AI GTM Systems",
+    "summary": "Marketing operations leader who builds AI research and scoring systems on top of a clean CRM. At flyExclusive, built an LLM enrichment pipeline over ~500K CRM records that powers lead scoring (150% better outreach response) and runs HubSpot Enterprise governance, deduplication and routing. Works AI-native in Python and SQL; M.S. in Data Science.",
+    "skillGroups": [
+      {
+        "label": "GTM Operations",
+        "items": "HubSpot Enterprise (all hubs), account and lead scoring, lead routing, CRM governance, deduplication, MDM, lifecycle stages, campaign tracking (GTM, UTMs, Meta CAPI, Google Ads, offline conversions), leadership reporting"
+      },
+      {
+        "label": "AI & Data",
+        "items": "LLM enrichment pipelines, AI agents (LangGraph), RAG, Claude Code with MCP, Python, SQL, Azure, Databricks, Postgres, REST APIs, Iterable, Marketo"
+      }
+    ],
+    "projectsTitle": "Featured Projects",
+    "projects": [
+      "utm-journey-tracker",
+      "resume-chat"
+    ]
+  },
+  "skills": [
+    "Account scoring & tiering",
+    "AI research agents",
+    "LLM enrichment",
+    "HubSpot Enterprise",
+    "CRM data quality",
+    "Deduplication & MDM",
+    "Lead routing",
+    "Campaign tracking",
+    "Leadership reporting",
+    "Python",
+    "SQL",
+    "Claude Code + MCP",
+    "Google Tag Manager",
+    "Meta CAPI",
+    "Documentation"
+  ]
+}

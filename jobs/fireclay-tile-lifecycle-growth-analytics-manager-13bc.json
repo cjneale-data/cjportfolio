@@ -1,0 +1,181 @@
+{
+  "slug": "fireclay-tile-lifecycle-growth-analytics-manager-13bc",
+  "company": "Fireclay Tile",
+  "role": "Lifecycle Growth & Analytics Manager",
+  "jobUrl": "https://ats.rippling.com/fireclay-tile/jobs/bcddd0d5-33c5-4b92-ae55-8fc33adc9162",
+  "created": "2026-11-16",
+  "headline": "Lifecycle programs and the measurement under them, from first quote to repeat order, for homeowners and trade alike.",
+  "pitch": "I've spent six years in lifecycle and CRM: email and journeys at the American Kennel Club, behavioral data and an A/B program at TRANZACT, and now marketing insights and CRM analytics at flyExclusive. When flyExclusive's sender reputation was rated \"Bad\" and sales wanted to mail the biggest list possible, I made the case for engaged, opted-in contacts only, won it, and open rates doubled. I run HubSpot Enterprise end to end (governance, lifecycle stages, deduplication) and built the conversion tracking from site to CRM to ad platforms. I work AI-first: an LLM pipeline personalizes outreach across ~500K CRM records with a 150% better response rate. Our customers are high-value individuals plus a broker channel, which is close to your homeowner-plus-trade split.",
+  "requirements": [
+    {
+      "need": "Lifecycle or growth initiatives with measurable gains in conversion, retention, or customer value",
+      "evidence": "Doubled email open rates at flyExclusive by moving sends to engaged, subscribed contacts. Personalized outreach from my LLM pipeline gets a 150% better response rate. At TRANZACT my A/B testing program had a 50% win rate and lifted CTR 30%, across 10+ lifecycle campaigns fed by integrations I built.",
+      "strength": "direct",
+      "proof": null
+    },
+    {
+      "need": "Understanding of attribution, experimentation, segmentation, deliverability, and measurement",
+      "evidence": "Deliverability: diagnosed a \"Bad\" Google Postmaster reputation and fixed it with list strategy; cleaned ~500K contacts to ~85K compliant ones. Attribution: multi-touch at TRANZACT, new frameworks at flyExclusive. Experimentation: structured A/B program with a 50% win rate. Segmentation: high-value audience segments and lead scoring.",
+      "strength": "direct",
+      "proof": {
+        "label": "From Attribution to Ad Spend",
+        "href": "/#/project/attribution"
+      }
+    },
+    {
+      "need": "Clear conversion definitions, data-quality checks, and reporting standards",
+      "evidence": "I consolidated ~300 CRM properties into ~100 governed ones, set up deduplication and Master Data Management, and redesigned the performance dashboards leadership uses. On this site I built a UTM tracker where every landing is checked against a controlled taxonomy and bad tags are counted by rule.",
+      "strength": "direct",
+      "proof": {
+        "label": "UTM Journey Tracker",
+        "href": "/#/project/utm-journeys"
+      }
+    },
+    {
+      "need": "Hands-on with modern CRM and marketing automation; HubSpot and Salesforce essential",
+      "evidence": "HubSpot Enterprise is my daily system: I've used every hub, designed lifecycle stages and governance, and onboarded 10 reps and 5 marketers. I've also used Iterable and Marketo. I have not administered Salesforce; I'd learn the HubSpot–Salesforce sync from the data side, which is where my CRM work already sits.",
+      "strength": "adjacent",
+      "proof": null
+    },
+    {
+      "need": "AI-first working style for analysis, personalization and workflow design, while protecting privacy",
+      "evidence": "LLM enrichment and personalization across ~500K records, AI proposal tools saving reps 1–2 hours per lead, and conversational reporting used by the full executive team. On privacy: I manage the site's cookie consent and privacy policy, and at TRANZACT I decided what health data could be used under HIPAA.",
+      "strength": "direct",
+      "proof": {
+        "label": "Resume Chat (grounded AI)",
+        "href": "/#/project/resume-chat"
+      }
+    },
+    {
+      "need": "Experience with consumer customers and trade or commercial customers (strongly preferred)",
+      "evidence": "flyExclusive sells to high-value individuals and also through charter brokers, a trade-like channel I work with. I haven't run a formal trade program, so I'd learn Fireclay's designer, trade and commercial journeys first.",
+      "strength": "adjacent",
+      "proof": null
+    },
+    {
+      "need": "Strong analytics with imperfect data and reconciling sources",
+      "evidence": "SQL and Python daily, ETL on Azure and Databricks, M.S. in Data Science. Reconciling platform-reported conversions against CRM outcomes is a core part of my attribution work.",
+      "strength": "direct",
+      "proof": null
+    }
+  ],
+  "featured": [
+    {
+      "title": "From Attribution to Ad Spend",
+      "href": "/#/project/attribution",
+      "blurb": "One conversion definition, attribution models side by side, calibrated with lift tests, then budget moved in capped steps."
+    },
+    {
+      "title": "UTM Journey Tracker — live",
+      "href": "/#/project/utm-journeys",
+      "blurb": "Conversion definitions and data-quality checks in code, with a live journey dashboard from first touch to conversion."
+    },
+    {
+      "title": "Resume Chat — grounded AI",
+      "href": "/#/project/resume-chat",
+      "blurb": "An AI assistant grounded in source data, with an eval harness that checks it doesn’t invent things."
+    }
+  ],
+  "experience": [
+    {
+      "org": "flyExclusive",
+      "role": "Senior Manager, Marketing Insights & CRM Analytics",
+      "dates": "Nov 2025 – Present",
+      "bullets": [
+        "Turned around email deliverability from a \"Bad\" sender reputation by sending only to engaged, subscribed contacts; open rates doubled. Cleaned ~500K contacts to ~85K compliant ones.",
+        "Built an LLM pipeline that personalizes outreach across ~500K CRM records (150% better response rate) and powers a lead-scoring model.",
+        "Led a HubSpot Enterprise transformation: lifecycle stages, governance, deduplication and MDM; ~300 properties consolidated to ~100.",
+        "Implemented conversion tracking (GTM, Meta Pixel and CAPI, Google Ads) and offline conversion uploads; built attribution frameworks and leadership dashboards.",
+        "Manage cookie consent and privacy policy; onboarded 10 reps and 5 marketers and run biweekly office hours on the CRM."
+      ]
+    },
+    {
+      "org": "TRANZACT",
+      "role": "Sr. Data Analyst, CRM",
+      "dates": "May 2022 – Nov 2025",
+      "bullets": [
+        "Ran a structured A/B testing program for segmentation and campaigns: 50% test win rate, 30% CTR improvement.",
+        "Engineered CRM/ESP integrations (SQL, REST APIs) syncing behavioral data into Iterable for 10+ lifecycle campaigns.",
+        "Ran multi-touch attribution and worked under HIPAA to decide what customer data could be used for marketing."
+      ]
+    },
+    {
+      "org": "American Kennel Club",
+      "role": "Email Marketing Associate",
+      "dates": "Apr 2021 – May 2022",
+      "bullets": [
+        "Automated customer journeys with dynamic, segment-driven email content and built Tableau audience insights."
+      ]
+    },
+    {
+      "org": "OnPoint",
+      "role": "Marketing Manager",
+      "dates": "Oct 2020 – Apr 2021",
+      "bullets": [
+        "Led lifecycle strategy and targeting across email and paid social, aligning C-suite stakeholders on data-driven execution."
+      ]
+    }
+  ],
+  "plan": [
+    {
+      "phase": "Days 1–30 · Map the journeys",
+      "items": [
+        "Map homeowner, designer, trade and commercial journeys from first sample to repeat order, with conversion at each step.",
+        "Audit HubSpot–Salesforce lifecycle-stage alignment, deliverability, and conversion definitions.",
+        "Baseline welcome, post-purchase and reactivation program performance."
+      ]
+    },
+    {
+      "phase": "Days 31–60 · Fix and test",
+      "items": [
+        "Publish one set of conversion definitions and data-quality checks.",
+        "Launch a test roadmap: two or three A/B tests a month with clear scale/stop rules.",
+        "Rebuild the weakest lifecycle program, likely reactivation or trade onboarding."
+      ]
+    },
+    {
+      "phase": "Days 61–90 · Scale what works",
+      "items": [
+        "AI-assisted personalization in one program, measured against a holdout.",
+        "Lifecycle side of the Trade Program: segmentation and engagement program for designers and contractors.",
+        "Monthly lifecycle report for Brand, Growth and Sales with recommendations."
+      ]
+    }
+  ],
+  "resume": {
+    "title": "Lifecycle Growth & Marketing Analytics",
+    "summary": "Lifecycle and CRM marketer with 6 years building programs and the measurement under them. At flyExclusive, doubled email open rates with a deliverability turnaround, runs HubSpot Enterprise lifecycle and data governance, and built AI personalization across ~500K records (150% better response). Ran an A/B program at TRANZACT with a 50% win rate; M.S. in Data Science.",
+    "skillGroups": [
+      {
+        "label": "Lifecycle & Measurement",
+        "items": "Lifecycle strategy, journey mapping, segmentation, A/B testing, deliverability, attribution, conversion definitions, data quality, retention and reactivation, HubSpot Enterprise, Iterable, Marketo"
+      },
+      {
+        "label": "Data & AI",
+        "items": "SQL, Python, AI personalization (LLM pipelines), GTM, Meta CAPI, Google Ads conversions, GA4, Tableau, Power BI, Azure, Databricks, consent and privacy"
+      }
+    ],
+    "projectsTitle": "Featured Projects",
+    "projects": [
+      "attribution-to-ad-spend",
+      "utm-journey-tracker"
+    ]
+  },
+  "skills": [
+    "Lifecycle strategy",
+    "Email deliverability",
+    "Segmentation",
+    "A/B testing",
+    "Attribution",
+    "HubSpot Enterprise",
+    "Conversion definitions",
+    "Data quality",
+    "AI personalization",
+    "SQL",
+    "Python",
+    "GA4",
+    "Iterable",
+    "Privacy & consent",
+    "Journey mapping"
+  ]
+}

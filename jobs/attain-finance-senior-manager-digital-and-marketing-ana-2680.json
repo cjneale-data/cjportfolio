@@ -1,0 +1,182 @@
+{
+  "slug": "attain-finance-senior-manager-digital-and-marketing-ana-2680",
+  "company": "Attain Finance",
+  "role": "Senior Manager, Digital and Marketing Analytics",
+  "jobUrl": "https://builtin.com/job/sr-manager-digital-and-marketing-analytics/11440336",
+  "created": "2026-11-16",
+  "headline": "Acquisition measurement for consumer lending brands: tracking you can trust, attribution that drives budget, and experiments that settle arguments.",
+  "pitch": "I've spent the last four years measuring direct-to-consumer acquisition in regulated industries. At TRANZACT, a direct-to-consumer insurance marketer, I ran multi-touch attribution, built forecasting models for paid media, and ran an A/B testing program with a 50% win rate. At flyExclusive I built the tracking from the ground up (Google Tag Manager, Meta Conversions API, Google Ads conversions, offline conversion uploads) and the attribution frameworks and dashboards leadership uses. I write SQL and Python daily, hold an M.S. in Data Science, and have about six years in marketing analytics.",
+  "requirements": [
+    {
+      "need": "Own acquisition performance analytics: channel reporting, funnel performance, conversion and ROI",
+      "evidence": "At flyExclusive I own attribution and the performance dashboards that show marketing's contribution through the funnel, and manage the agency running ~$300K a month in digital ads. At TRANZACT I turned campaign performance into recommendations that guided cross-functional digital investment.",
+      "strength": "direct",
+      "proof": null
+    },
+    {
+      "need": "Advanced attribution: MMM, MTA, incrementality, causal measurement",
+      "evidence": "Ran multi-touch attribution at TRANZACT and built new attribution frameworks at flyExclusive. My case study compares four attribution models, calibrates them with geo holdouts and conversion-lift tests, and reallocates budget on diminishing-returns curves. I haven't run a production media-mix model; that's the piece I'd build into.",
+      "strength": "adjacent",
+      "proof": {
+        "label": "From Attribution to Ad Spend",
+        "href": "/#/project/attribution"
+      }
+    },
+    {
+      "need": "Web analytics and martech: Google Analytics, Google Tag Manager, A/B testing platforms",
+      "evidence": "Implemented flyExclusive's site tracking in Google Tag Manager, Meta Pixel and Conversions API, Google Ads conversions, and offline conversion uploads; GA4 for analytics. Built a first-party tracker with server-side validation and dedupe on this site.",
+      "strength": "direct",
+      "proof": {
+        "label": "UTM Journey Tracker",
+        "href": "/#/project/utm-journeys"
+      }
+    },
+    {
+      "need": "Design, run and evaluate A/B tests and experimentation programs",
+      "evidence": "Built and ran TRANZACT's structured A/B testing framework: 50% test win rate, 30% CTR improvement, with continuous-improvement protocols.",
+      "strength": "direct",
+      "proof": null
+    },
+    {
+      "need": "Expert SQL; BI tools (Tableau, Power BI, Looker, Sigma)",
+      "evidence": "SQL daily for years (window functions, ETL on Azure and Databricks). Tableau and Power BI; I've also replaced Tableau with an in-house reporting tool.",
+      "strength": "direct",
+      "proof": null
+    },
+    {
+      "need": "Forecasting, segmentation, predictive modeling; ML/AI applied to marketing (preferred)",
+      "evidence": "Re-forecast flyExclusive's H2 2026 sales; actuals have tracked much closer to my numbers than the original plan. Built an LLM-powered lead-scoring model over ~500K records. M.S. in Data Science with Python, scikit-learn and XGBoost.",
+      "strength": "direct",
+      "proof": {
+        "label": "PodFlow",
+        "href": "/#/project/podflow"
+      }
+    },
+    {
+      "need": "7+ years in marketing analytics, ideally financial services or similar acquisition-driven businesses",
+      "evidence": "About six years, the last four in direct-to-consumer acquisition: insurance at TRANZACT (regulated, HIPAA data) and private aviation at flyExclusive. Consumer lending would be new.",
+      "strength": "adjacent",
+      "proof": {
+        "label": "Full resume",
+        "href": "/#/resume"
+      }
+    }
+  ],
+  "featured": [
+    {
+      "title": "From Attribution to Ad Spend",
+      "href": "/#/project/attribution",
+      "blurb": "Four attribution models side by side, calibrated with lift tests, and budget moved toward the lowest marginal cost per incremental customer."
+    },
+    {
+      "title": "UTM Journey Tracker — live",
+      "href": "/#/project/utm-journeys",
+      "blurb": "Tracking standards in code: taxonomy, server-side validation, dedupe, and a data-quality report."
+    },
+    {
+      "title": "PodFlow — predictive modelling end to end",
+      "href": "/#/project/podflow",
+      "blurb": "Predictive modeling end to end with a candid evaluation framework."
+    }
+  ],
+  "experience": [
+    {
+      "org": "flyExclusive",
+      "role": "Senior Manager, Marketing Insights & CRM Analytics",
+      "dates": "Nov 2025 – Present",
+      "bullets": [
+        "Implemented conversion tracking (GTM, Meta Pixel and CAPI, Google Ads) and offline conversion uploads so campaigns optimize on qualified leads and sales.",
+        "Built attribution frameworks and redesigned leadership dashboards connecting marketing to acquisition, retention and high-value segments; manage ~$300K/mo digital ad spend through an agency.",
+        "Re-forecast H2 2026 sales in the financial plan; actuals have tracked much closer to the revision than to the original plan.",
+        "Built an LLM-powered lead-scoring model over ~500K CRM records; personalized outreach got a 150% better response rate."
+      ]
+    },
+    {
+      "org": "TRANZACT",
+      "role": "Sr. Data Analyst, CRM",
+      "dates": "May 2022 – Nov 2025",
+      "bullets": [
+        "Ran multi-touch attribution for a direct-to-consumer insurance marketer and turned campaign performance into digital investment recommendations.",
+        "Built forecasting models and measurement frameworks for paid media with commercial and finance leadership.",
+        "Built and ran a structured A/B testing framework: 50% win rate, 30% CTR improvement; worked under HIPAA on what data could be used."
+      ]
+    },
+    {
+      "org": "American Kennel Club",
+      "role": "Email Marketing Associate",
+      "dates": "Apr 2021 – May 2022",
+      "bullets": [
+        "Built Tableau-driven audience insights and automated customer journeys with dynamic, segment-driven email content."
+      ]
+    },
+    {
+      "org": "OnPoint",
+      "role": "Marketing Manager",
+      "dates": "Oct 2020 – Apr 2021",
+      "bullets": [
+        "Led lifecycle strategy and targeting across email and paid social, aligning C-suite stakeholders on data-driven execution."
+      ]
+    }
+  ],
+  "plan": [
+    {
+      "phase": "Days 1–30 · Audit",
+      "items": [
+        "Audit tracking across brands: GTM, GA4, platform pixels and server-side events, and where conversions are double-counted.",
+        "Baseline the acquisition funnel by brand and channel, from click to funded loan.",
+        "Review current MTA and MMM outputs and how they’re used in budget decisions."
+      ]
+    },
+    {
+      "phase": "Days 31–60 · Measurement framework",
+      "items": [
+        "One set of KPIs and tracking standards, agreed with Technology and Engineering.",
+        "Design incrementality tests for the two largest channels.",
+        "Ship a funnel drop-off view that ranks optimization work by impact."
+      ]
+    },
+    {
+      "phase": "Days 61–90 · Decisions",
+      "items": [
+        "Calibrate attribution against test results; recommend the first budget shifts.",
+        "Executive scorecard and self-service dashboards.",
+        "Experimentation calendar with marketing, product and operations."
+      ]
+    }
+  ],
+  "resume": {
+    "title": "Digital & Marketing Analytics",
+    "summary": "Marketing analytics leader with 6 years measuring direct-to-consumer acquisition, including four in regulated industries. Ran multi-touch attribution, paid-media forecasting and an A/B program (50% win rate) at TRANZACT; built conversion tracking and attribution frameworks at flyExclusive. SQL and Python daily; M.S. in Data Science.",
+    "skillGroups": [
+      {
+        "label": "Acquisition Measurement",
+        "items": "Multi-touch attribution, incrementality and lift testing, A/B testing, funnel analytics, forecasting, segmentation, predictive modeling, executive reporting, Google Tag Manager, GA4, Meta CAPI, Google Ads conversions, offline conversions"
+      },
+      {
+        "label": "Data & Tools",
+        "items": "SQL, Python (pandas, scikit-learn, XGBoost), Tableau, Power BI, Databricks, Azure, Postgres, HubSpot Enterprise"
+      }
+    ],
+    "projectsTitle": "Featured Projects",
+    "projects": [
+      "attribution-to-ad-spend",
+      "utm-journey-tracker"
+    ]
+  },
+  "skills": [
+    "Multi-touch attribution",
+    "Incrementality testing",
+    "A/B testing",
+    "Funnel analytics",
+    "Google Tag Manager",
+    "GA4",
+    "Meta CAPI",
+    "SQL",
+    "Python",
+    "Forecasting",
+    "Tableau",
+    "Power BI",
+    "Predictive modeling",
+    "Executive reporting"
+  ]
+}

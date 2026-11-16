@@ -1,0 +1,180 @@
+{
+  "slug": "certified-revenue-marketing-analytics-manager-ad7f",
+  "company": "Certified",
+  "role": "Revenue & Marketing Analytics Manager",
+  "jobUrl": "https://builtin.com/job/revenue-marketing-analytics-manager/11643705",
+  "created": "2026-11-16",
+  "headline": "One trusted set of funnel, CAC and LTV numbers, from first click to enrollment to revenue, for the board and FP&A.",
+  "pitch": "I connect marketing activity to revenue for a living. At flyExclusive I report to the Chief Commercial Officer, own the attribution and performance dashboards, and re-forecast H2 2026 sales in the financial plan; actuals have tracked much closer to my revision than to the original plan. At TRANZACT, a direct-to-consumer insurance marketer, I partnered with commercial and finance leadership on sales performance, attribution and forecasting for three and a half years. I keep metric definitions honest: I consolidated ~300 CRM properties into ~100 governed ones. I write SQL and Python daily and hold an M.S. in Data Science.",
+  "requirements": [
+    {
+      "need": "Own B2B pipeline reporting (MQL to customer) and B2C enrollment funnel reporting",
+      "evidence": "At flyExclusive I redesigned the retail performance dashboards that show leadership marketing's contribution through the funnel, and since May 2026 I've run the ~20-rep, ~$10M-a-month retail sales team on that pipeline data. At TRANZACT I reported funnel and sales performance for a direct-to-consumer insurance business.",
+      "strength": "direct",
+      "proof": null
+    },
+    {
+      "need": "Company-wide CAC, LTV and LTV:CAC, cohort and retention analysis, with FP&A",
+      "evidence": "I worked with finance leadership at TRANZACT on attribution and forecasting that guided investment. At flyExclusive my attribution frameworks connect marketing activity to acquisition, retention and high-value segments, and I manage ~$300K a month of digital ad spend.",
+      "strength": "direct",
+      "proof": {
+        "label": "From Attribution to Ad Spend",
+        "href": "/#/project/attribution"
+      }
+    },
+    {
+      "need": "Executive and Board dashboards; consolidated marketing rollups",
+      "evidence": "I present the top priorities to flyExclusive's Chief Commercial Officer monthly and built conversational reporting used by the entire executive team. I've built dashboards in Tableau and Power BI, and replaced Tableau with an in-house tool.",
+      "strength": "direct",
+      "proof": null
+    },
+    {
+      "need": "Track marketing spend against budget and forecast; reconcile marketing activity to revenue",
+      "evidence": "I own a ~$500K-a-year marketing tools budget, manage the agency that buys our ads, and re-forecast H2 2026 sales in the financial plan. I set up offline conversion uploads that tie CRM revenue outcomes back to ad platforms.",
+      "strength": "direct",
+      "proof": null
+    },
+    {
+      "need": "Maintain the marketing KPI registry and metric definitions",
+      "evidence": "Consolidated ~300 CRM properties into ~100 governed sources of truth with deduplication and MDM. On this site, my UTM tracker enforces one channel definition in code and reports every tagging failure by rule.",
+      "strength": "direct",
+      "proof": {
+        "label": "UTM Journey Tracker",
+        "href": "/#/project/utm-journeys"
+      }
+    },
+    {
+      "need": "5–7 years in marketing analytics, RevOps, BI or growth analytics; Excel, Power BI/Tableau, GA4, SQL",
+      "evidence": "About six years across marketing and CRM analytics. Tableau, Power BI, GA4 and SQL are all daily or recent tools.",
+      "strength": "direct",
+      "proof": {
+        "label": "Full resume",
+        "href": "/#/resume"
+      }
+    },
+    {
+      "need": "Salesforce CRM",
+      "evidence": "My CRM depth is HubSpot Enterprise (every hub, governance, architecture). I haven't administered Salesforce; for a reporting role the pipeline objects and report types map directly, and I'd ramp on Certified's instance first.",
+      "strength": "building",
+      "proof": null
+    }
+  ],
+  "featured": [
+    {
+      "title": "From Attribution to Ad Spend",
+      "href": "/#/project/attribution",
+      "blurb": "One conversion and value definition, attribution models compared, then budget moved toward the lowest marginal cost per customer."
+    },
+    {
+      "title": "UTM Journey Tracker — live",
+      "href": "/#/project/utm-journeys",
+      "blurb": "A KPI registry in code: controlled taxonomy, one channel grouping, every record checked and failures counted."
+    },
+    {
+      "title": "PodFlow — predictive modelling end to end",
+      "href": "/#/project/podflow",
+      "blurb": "My M.S. capstone, with an evaluation framework that showed exactly where the model fell short."
+    }
+  ],
+  "experience": [
+    {
+      "org": "flyExclusive",
+      "role": "Senior Manager, Marketing Insights & CRM Analytics",
+      "dates": "Nov 2025 – Present",
+      "bullets": [
+        "Report to the Chief Commercial Officer; re-forecast H2 2026 sales in the financial plan, and actuals have tracked much closer to the revision than to the original plan.",
+        "Built attribution frameworks and redesigned performance dashboards connecting marketing to acquisition, retention and high-value segments; conversational reporting used by the full executive team.",
+        "Own a ~$500K/yr marketing tools budget and ~$300K/mo digital ad spend; set up offline conversion uploads tying CRM outcomes to ad platforms.",
+        "Consolidated ~300 CRM properties into ~100 governed fields with deduplication and MDM.",
+        "Interim manager of the ~20-rep retail sales team (~$10M/month) since May 2026."
+      ]
+    },
+    {
+      "org": "TRANZACT",
+      "role": "Sr. Data Analyst, CRM",
+      "dates": "May 2022 – Nov 2025",
+      "bullets": [
+        "Partnered with commercial and finance leadership on sales performance, attribution and forecasting for a direct-to-consumer insurance marketer, turning results into executive investment recommendations.",
+        "Ran multi-touch attribution and a structured A/B program (50% win rate, 30% CTR improvement); delivered reports to partner insurance carriers."
+      ]
+    },
+    {
+      "org": "American Kennel Club",
+      "role": "Email Marketing Associate",
+      "dates": "Apr 2021 – May 2022",
+      "bullets": [
+        "Built Tableau-driven audience insights and automated customer journeys with dynamic, segment-driven email content."
+      ]
+    },
+    {
+      "org": "OnPoint",
+      "role": "Marketing Manager",
+      "dates": "Oct 2020 – Apr 2021",
+      "bullets": [
+        "Led lifecycle strategy and targeting across email and paid social, aligning C-suite stakeholders on data-driven execution."
+      ]
+    }
+  ],
+  "plan": [
+    {
+      "phase": "Days 1–30 · Reconcile",
+      "items": [
+        "Inventory every funnel report and KPI across brands; list where definitions or numbers disagree.",
+        "Reconcile marketing and enrollment activity to Finance’s system of record for one recent month.",
+        "Learn Salesforce, GA4 and affiliate data at Certified."
+      ]
+    },
+    {
+      "phase": "Days 31–60 · One set of numbers",
+      "items": [
+        "Publish the KPI registry with owners and definitions agreed with FP&A.",
+        "Ship CAC, LTV and LTV:CAC by brand and channel, plus a cohort retention view.",
+        "Automate spend vs. budget and forecast tracking."
+      ]
+    },
+    {
+      "phase": "Days 61–90 · Board-ready",
+      "items": [
+        "Consolidated executive and Board dashboard on the agreed definitions.",
+        "B2B pipeline MQL→customer conversion and drop-off analysis with recommendations.",
+        "Affiliate commission reconciliation made repeatable."
+      ]
+    }
+  ],
+  "resume": {
+    "title": "Revenue & Marketing Analytics",
+    "summary": "Marketing and revenue analyst with 6 years connecting marketing activity to revenue. At flyExclusive, reports to the CCO, owns attribution and leadership dashboards, and re-forecast H2 2026 sales; at TRANZACT, partnered with finance on attribution and forecasting for a DTC insurance business. SQL and Python daily; M.S. in Data Science.",
+    "skillGroups": [
+      {
+        "label": "Revenue Analytics",
+        "items": "Funnel and pipeline reporting, CAC and LTV, cohort and retention analysis, forecasting, budget vs. actuals, attribution, KPI definitions, executive dashboards, A/B testing"
+      },
+      {
+        "label": "Tools",
+        "items": "SQL, Excel, Tableau, Power BI, GA4, Python, HubSpot Enterprise, Azure, Databricks, Google Tag Manager, Google Ads and Meta reporting"
+      }
+    ],
+    "projectsTitle": "Featured Projects",
+    "projects": [
+      "attribution-to-ad-spend",
+      "utm-journey-tracker"
+    ]
+  },
+  "skills": [
+    "Funnel reporting",
+    "CAC & LTV",
+    "Cohort analysis",
+    "Forecasting",
+    "Budget vs. actuals",
+    "Executive dashboards",
+    "KPI definitions",
+    "Attribution",
+    "SQL",
+    "Excel",
+    "Tableau",
+    "Power BI",
+    "GA4",
+    "Python",
+    "HubSpot"
+  ]
+}

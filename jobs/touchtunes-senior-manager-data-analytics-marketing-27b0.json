@@ -1,0 +1,182 @@
+{
+  "slug": "touchtunes-senior-manager-data-analytics-marketing-27b0",
+  "company": "TouchTunes",
+  "role": "Senior Manager, Data Analytics - Marketing",
+  "jobUrl": "https://builtin.com/job/senior-manager-data-analytics-marketing/11937658",
+  "created": "2026-11-16",
+  "headline": "Measurement for marketing and loyalty that tells you what actually moved plays, revenue and retention.",
+  "pitch": "I'm a hands-on marketing analytics lead: SQL and Python every day, experiments designed properly, and forecasts that hold up. At TRANZACT I built a structured A/B testing program (50% win rate, 30% CTR lift) and forecasting models for paid media, working with commercial and finance leadership. At flyExclusive I re-forecast H2 2026 sales in the financial plan, and actuals have tracked much closer to my numbers than to the original plan. I build my own reporting automation, including conversational AI reporting the whole executive team uses. I hold an M.S. in Data Science and have about six years in marketing and growth analytics.",
+  "requirements": [
+    {
+      "need": "Own measurement methodology; experimentation and causal measurement (A/B tests, holdouts, incrementality)",
+      "evidence": "Built and ran TRANZACT's A/B testing framework for segmentation and campaigns: 50% test win rate, 30% CTR improvement, with continuous-improvement protocols. My attribution case study lays out calibrating models with geo holdouts and conversion-lift tests.",
+      "strength": "direct",
+      "proof": {
+        "label": "From Attribution to Ad Spend",
+        "href": "/#/project/attribution"
+      }
+    },
+    {
+      "need": "Forecasts and planning models tied to business targets; weekly goals with Marketing and Finance",
+      "evidence": "Re-forecast flyExclusive's H2 2026 sales in the financial plan; actuals have tracked much closer to the revision than the original plan. Built forecasting models for paid media at TRANZACT with commercial and finance leadership.",
+      "strength": "direct",
+      "proof": null
+    },
+    {
+      "need": "Strong SQL on large event and transaction data; Python for analysis, modeling and automation",
+      "evidence": "SQL daily for years (window functions, ETL). Python: pandas, scikit-learn, XGBoost, PyTorch. I run ETL and daily jobs on Azure, and did the same on Databricks at TRANZACT. M.S. in Data Science.",
+      "strength": "direct",
+      "proof": {
+        "label": "PodFlow",
+        "href": "/#/project/podflow"
+      }
+    },
+    {
+      "need": "Automate campaign reporting with AI tools and lifecycle platforms such as Braze",
+      "evidence": "Built conversational reporting used by flyExclusive's entire executive and sales teams, and an LLM pipeline across ~500K CRM records. Lifecycle platforms: Iterable (integrations for 10+ campaigns), HubSpot, Marketo. I haven't used Braze; it's the same pattern as Iterable.",
+      "strength": "adjacent",
+      "proof": {
+        "label": "Resume Chat (grounded AI)",
+        "href": "/#/project/resume-chat"
+      }
+    },
+    {
+      "need": "Churn, retention, LTV and segmentation analyses; loyalty or subscription business",
+      "evidence": "Attribution frameworks at flyExclusive connect marketing to acquisition, retention and high-value segments; flyExclusive sells memberships and jet-card programs. Segmentation testing at TRANZACT. I haven't run a formal loyalty program.",
+      "strength": "adjacent",
+      "proof": null
+    },
+    {
+      "need": "Evaluating paid campaigns on Google, Meta and other platforms",
+      "evidence": "Implemented Meta Pixel and Conversions API, Google Ads conversion tracking and offline conversion uploads at flyExclusive, and manage the agency that buys ~$300K a month in digital ads.",
+      "strength": "direct",
+      "proof": null
+    },
+    {
+      "need": "6+ years in marketing, growth or commercial analytics; Databricks or Tableau; Mixpanel or Amplitude",
+      "evidence": "About six years across marketing and CRM analytics. Databricks and Tableau both used in jobs. Product analytics: GA4 and my own event tracker on this site rather than Mixpanel or Amplitude. Mobile measurement (AppsFlyer, Branch) would be new.",
+      "strength": "adjacent",
+      "proof": {
+        "label": "UTM Journey Tracker",
+        "href": "/#/project/utm-journeys"
+      }
+    }
+  ],
+  "featured": [
+    {
+      "title": "From Attribution to Ad Spend",
+      "href": "/#/project/attribution",
+      "blurb": "Attribution models side by side, calibrated with lift tests, with an interactive budget model."
+    },
+    {
+      "title": "UTM Journey Tracker — live",
+      "href": "/#/project/utm-journeys",
+      "blurb": "Event tracking and journey stitching built from scratch, with dedupe, bot filtering and data-quality reporting."
+    },
+    {
+      "title": "PodFlow — predictive modelling end to end",
+      "href": "/#/project/podflow",
+      "blurb": "A trained deep-learning model benchmarked against XGBoost with an honest precision/recall/F1 evaluation."
+    }
+  ],
+  "experience": [
+    {
+      "org": "flyExclusive",
+      "role": "Senior Manager, Marketing Insights & CRM Analytics",
+      "dates": "Nov 2025 – Present",
+      "bullets": [
+        "Re-forecast H2 2026 sales in the financial plan; actuals have tracked much closer to the revision than to the original plan.",
+        "Built attribution frameworks and leadership dashboards connecting marketing to acquisition, retention and high-value segments; conversational AI reporting used by the full executive team.",
+        "Implemented Meta Pixel and CAPI, Google Ads conversions and offline conversion uploads; manage the agency running ~$300K/mo in digital ads.",
+        "Built an LLM pipeline across ~500K CRM records powering lead scoring; personalized outreach got a 150% better response rate."
+      ]
+    },
+    {
+      "org": "TRANZACT",
+      "role": "Sr. Data Analyst, CRM",
+      "dates": "May 2022 – Nov 2025",
+      "bullets": [
+        "Built and ran a structured A/B testing framework for segmentation and campaigns: 50% win rate, 30% CTR improvement.",
+        "Built forecasting models and measurement frameworks for paid media with commercial and finance leadership; ran multi-touch attribution.",
+        "Ran ETL and daily jobs on Databricks; synced behavioral data into Iterable for 10+ lifecycle campaigns."
+      ]
+    },
+    {
+      "org": "American Kennel Club",
+      "role": "Email Marketing Associate",
+      "dates": "Apr 2021 – May 2022",
+      "bullets": [
+        "Built Tableau-driven audience insights and automated customer journeys with dynamic, segment-driven email content."
+      ]
+    },
+    {
+      "org": "OnPoint",
+      "role": "Marketing Manager",
+      "dates": "Oct 2020 – Apr 2021",
+      "bullets": [
+        "Led lifecycle strategy and targeting across email and paid social, aligning C-suite stakeholders on data-driven execution."
+      ]
+    }
+  ],
+  "plan": [
+    {
+      "phase": "Days 1–30 · Baseline",
+      "items": [
+        "Learn the play, venue and app data; baseline weekly KPIs for loyalty, challenges and offers.",
+        "Review how play challenges and special offers are measured today, and where there are no holdouts.",
+        "Agree the weekly goal-setting rhythm with Marketing and Finance."
+      ]
+    },
+    {
+      "phase": "Days 31–60 · Methodology",
+      "items": [
+        "Standard experiment design for offers and challenges: holdouts, power analysis, readout template.",
+        "First churn and retention segmentation of the player base.",
+        "Automate recurring campaign reporting from Braze data."
+      ]
+    },
+    {
+      "phase": "Days 61–90 · Roadmap",
+      "items": [
+        "Publish the marketing and loyalty analytics roadmap.",
+        "Planning model tying offers and campaigns to revenue targets.",
+        "Incrementality read on the biggest paid channel."
+      ]
+    }
+  ],
+  "resume": {
+    "title": "Marketing Analytics & Measurement",
+    "summary": "Marketing analytics lead with 6 years in measurement, experimentation and forecasting. Built an A/B testing program at TRANZACT (50% win rate, 30% CTR lift) and re-forecast flyExclusive’s H2 2026 sales, with actuals tracking the revision. Hands-on in SQL and Python with an M.S. in Data Science; builds AI reporting automation.",
+    "skillGroups": [
+      {
+        "label": "Measurement",
+        "items": "Experimentation and A/B testing, holdouts and incrementality, forecasting and planning models, attribution, segmentation, retention analysis, paid media evaluation (Google, Meta)"
+      },
+      {
+        "label": "Data & Tools",
+        "items": "SQL, Python (pandas, scikit-learn, XGBoost, PyTorch), Databricks, Azure, Tableau, Power BI, GA4, Iterable, HubSpot, LLM reporting automation"
+      }
+    ],
+    "projectsTitle": "Featured Projects",
+    "projects": [
+      "attribution-to-ad-spend",
+      "podflow"
+    ]
+  },
+  "skills": [
+    "Experimentation",
+    "Incrementality",
+    "Forecasting",
+    "SQL",
+    "Python",
+    "Retention & segmentation",
+    "Attribution",
+    "Paid media measurement",
+    "Databricks",
+    "Tableau",
+    "AI reporting automation",
+    "Iterable",
+    "GA4",
+    "Stakeholder communication"
+  ]
+}
