@@ -193,6 +193,13 @@ Rules for editing:
 - Includes an interactive budget model: pick an attribution model and see the budget it recommends and how many incremental customers that plan gains or loses.
 - Case study: "From Attribution to Ad Spend" under Projects on the portfolio.
 
+### Media Mix Model — worked example on the portfolio site (2026)
+- A simple media mix model (MMM) that answers: how much do sales go up when we spend more on each channel? It uses weekly spend and weekly sales instead of clicks, so it works when tracking is blocked and covers channels people rarely click (YouTube, TV).
+- Made-up example: a subscription company spends about $24K a week on Google Search, Meta, and YouTube, with two years of weekly sign-ups. The data is made up on purpose so the true answer is known and the model can be checked against it.
+- Method in five steps: collect weekly spend and sales; shape spend for carryover (ads keep working for a few weeks) and diminishing returns (a square-root curve: twice the spend gives about 1.4x the sign-ups); fit an ordinary least-squares regression with a seasonal pattern, trying a few carryover settings per channel and keeping the best fit; check the result (here against the known answer, in real life against a lift test); move budget toward the channel where the next dollar does the most, capped at 30% per channel.
+- Results on the example: the model explains 96% of week-to-week sales, finds that about half of sign-ups would happen with no ads, and recovers each channel's true effect within 12%. Its biggest miss is the channel it would move money into, so the page says to confirm that with a lift test first.
+- Runs live in the browser in plain JavaScript; every number is computed when the page loads. Case study: "Media Mix Model" under Projects on the portfolio. He built it to show MMM simply rather than with heavier tools like Google Meridian or Meta Robyn, which do the same thing with more statistics.
+
 ### UTM Journey Tracker — live on the portfolio site (2026)
 - A UTM taxonomy written as code: controlled lists of sources and mediums, allowed source/medium pairs, a campaign naming pattern ({year}{quarter}_{objective}_{descriptor}), a campaign registry, and a creative list for utm_content.
 - A first-party tracker captures UTMs, ad click IDs, and referrer on landing and keeps the touch for the session. A server-side endpoint validates event names, filters bots, and dedupes on a client-generated event_id before writing to Postgres (Neon).

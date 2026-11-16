@@ -97,6 +97,13 @@
       ],
       "link": "https://cjneale.xyz/#/project/attribution"
     },
+    "media-mix-model": {
+      "name": "Media Mix Model, Weekly Spend-to-Sales Model (portfolio site)",
+      "bullets": [
+        "Built a media mix model that runs in the browser: two years of weekly spend and sales, carryover and diminishing-returns curves, and a regression that splits sales into baseline and each channel; on made-up data with a known answer it recovers each channel within 12%, then reallocates budget to where the next dollar earns most."
+      ],
+      "link": "https://cjneale.xyz/#/project/mmm"
+    },
     "utm-journey-tracker": {
       "name": "UTM Journey Tracker, Live First-Party Tracking (portfolio site)",
       "bullets": [

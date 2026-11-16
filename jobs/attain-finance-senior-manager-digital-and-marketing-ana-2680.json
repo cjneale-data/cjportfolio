@@ -15,11 +15,11 @@
     },
     {
       "need": "Advanced attribution: MMM, MTA, incrementality, causal measurement",
-      "evidence": "Ran multi-touch attribution at TRANZACT and built new attribution frameworks at flyExclusive. My case study compares four attribution models, calibrates them with geo holdouts and conversion-lift tests, and reallocates budget on diminishing-returns curves. I haven't run a production media-mix model; that's the piece I'd build into.",
+      "evidence": "Ran multi-touch attribution at TRANZACT and built new attribution frameworks at flyExclusive. On my site I built a media mix model from scratch: two years of weekly spend and sales, carryover and diminishing returns, and a regression that splits sales into baseline and each channel. On made-up data with a known answer it recovers each channel within 12%. My attribution case study adds lift-test calibration. I haven't run MMM in production at an employer yet.",
       "strength": "adjacent",
       "proof": {
-        "label": "From Attribution to Ad Spend",
-        "href": "/#/project/attribution"
+        "label": "Media Mix Model",
+        "href": "/#/project/mmm"
       }
     },
     {
@@ -64,6 +64,11 @@
   ],
   "featured": [
     {
+      "title": "Media Mix Model",
+      "blurb": "Weekly spend and sales, carryover and diminishing returns, a regression split into baseline and channels, checked against a known answer, then a budget plan.",
+      "href": "/#/project/mmm"
+    },
+    {
       "title": "From Attribution to Ad Spend",
       "href": "/#/project/attribution",
       "blurb": "Four attribution models side by side, calibrated with lift tests, and budget moved toward the lowest marginal cost per incremental customer."
@@ -72,11 +77,6 @@
       "title": "UTM Journey Tracker — live",
       "href": "/#/project/utm-journeys",
       "blurb": "Tracking standards in code: taxonomy, server-side validation, dedupe, and a data-quality report."
-    },
-    {
-      "title": "PodFlow — predictive modelling end to end",
-      "href": "/#/project/podflow",
-      "blurb": "Predictive modeling end to end with a candid evaluation framework."
     }
   ],
   "experience": [
@@ -150,7 +150,7 @@
     "skillGroups": [
       {
         "label": "Acquisition Measurement",
-        "items": "Multi-touch attribution, incrementality and lift testing, A/B testing, funnel analytics, forecasting, segmentation, predictive modeling, executive reporting, Google Tag Manager, GA4, Meta CAPI, Google Ads conversions, offline conversions"
+        "items": "Multi-touch attribution, media mix modeling, incrementality and lift testing, A/B testing, funnel analytics, forecasting, segmentation, predictive modeling, executive reporting, Google Tag Manager, GA4, Meta CAPI, Google Ads conversions, offline conversions"
       },
       {
         "label": "Data & Tools",
@@ -159,8 +159,8 @@
     ],
     "projectsTitle": "Featured Projects",
     "projects": [
-      "attribution-to-ad-spend",
-      "utm-journey-tracker"
+      "media-mix-model",
+      "attribution-to-ad-spend"
     ]
   },
   "skills": [

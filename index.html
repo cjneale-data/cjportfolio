@@ -214,6 +214,7 @@
       '/project/resume-chat': renderChatCase,
       '/project/chefai': renderChefAICase,
       '/project/attribution': renderAttributionCase,
+      '/project/mmm': renderMmmCase,
       '/project/utm-journeys': renderUtmCase,
       '/project/tensorfit': renderTensorfitCase,
       '/project/mushroom-classifier': renderMushroomCase,
@@ -420,6 +421,12 @@
               'Ad platforms all take credit for the same sale. This walks through how I figure out which ads really work and where the budget should go. Interactive, with made-up numbers.',
               'Example with made-up numbers',
               '#/project/attribution'
+            )}
+            ${projectCard(
+              'Media Mix Model',
+              'Two years of weekly ad spend and sales, and a simple model that works out how much each channel really adds and where the next dollar should go. Made-up data with a known answer, so you can see whether the model gets it right.',
+              'Example with made-up numbers',
+              '#/project/mmm'
             )}
             ${projectCard(
               'UTM Journey Tracker',
@@ -752,6 +759,247 @@ ${visuals ? `
 
       document.querySelectorAll('.viz-tab').forEach(b => b.addEventListener('click', () => show(b.dataset.model)))
       show('last')
+    }
+
+    // ---------------------------------------------------------------------------
+    // Media mix model (MMM) case study. Made-up data on purpose: because I set
+    // the true effect of each channel when generating it, the page can show
+    // whether the model finds the right answer.
+    //   weekly sign-ups = baseline + season + effect(Search) + effect(Meta) + effect(YouTube) + noise
+    // Two ideas shape each channel's spend before the fit:
+    //   carryover:          this week's ad pressure = spend + decay * last week's pressure
+    //   diminishing returns: effect = strength * sqrt(pressure in $1,000s), so 2x spend gives ~1.4x sign-ups
+    // The fit tries a few decay values per channel and keeps the combination
+    // where an ordinary least-squares regression matches sales best.
+    const MMM = {
+      weeks: 104,
+      channels: [
+        { key: 'search',  label: 'Google Search', color: 'var(--s3)', decay: 0.1, strength: 50 },
+        { key: 'meta',    label: 'Meta ads',      color: 'var(--s1)', decay: 0.4, strength: 40 },
+        { key: 'youtube', label: 'YouTube ads',   color: 'var(--s5)', decay: 0.6, strength: 25 },
+      ],
+      base: 400, season: 80, noise: 20,
+    }
+
+    function mmmRng(seed){ return () => { seed = (seed * 1664525 + 1013904223) % 4294967296; return seed / 4294967296 } }
+    const carry = (xs, d) => { let a = 0; return xs.map(x => (a = x + d * a)) }
+    const curve = xs => xs.map(x => Math.sqrt(x / 1000))
+
+    function mmmData(){
+      const r = mmmRng(7), W = MMM.weeks
+      const spend = {
+        search: Array.from({ length: W }, () => Math.round(8000 + 5000 * (r() - .5))),
+        // Meta budget gets reset to a new level every month or so.
+        meta: (() => { let lvl = 10000; return Array.from({ length: W }, (_, t) => { if (t % 5 === 0) lvl = 5000 + 10000 * r(); return Math.round(lvl + 1000 * (r() - .5)) }) })(),
+        // YouTube runs in six-week bursts, then goes dark: that on/off pattern is what lets the model see its effect.
+        youtube: Array.from({ length: W }, (_, t) => (Math.floor(t / 6) % 2 === 0 ? Math.round(12000 + 2000 * (r() - .5)) : 0)),
+      }
+      const seasonal = Array.from({ length: W }, (_, t) => MMM.season * Math.sin(2 * Math.PI * t / 52))
+      const effect = {}
+      MMM.channels.forEach(c => { effect[c.key] = curve(carry(spend[c.key], c.decay)).map(v => c.strength * v) })
+      const sales = Array.from({ length: W }, (_, t) =>
+        Math.round(MMM.base + seasonal[t] + MMM.channels.reduce((s, c) => s + effect[c.key][t], 0) + MMM.noise * 2 * (r() + r() - 1)))
+      return { spend, sales, effect }
+    }
+
+    // Ordinary least squares via the normal equations (6 columns, so a tiny solve).
+    function ols(X, y){
+      const p = X[0].length
+      const A = Array.from({ length: p }, (_, i) => Array.from({ length: p + 1 }, (_, j) =>
+        j < p ? X.reduce((s, row) => s + row[i] * row[j], 0) : X.reduce((s, row, k) => s + row[i] * y[k], 0)))
+      for (let i = 0; i < p; i++) {
+        let m = i
+        for (let k = i + 1; k < p; k++) if (Math.abs(A[k][i]) > Math.abs(A[m][i])) m = k
+        ;[A[i], A[m]] = [A[m], A[i]]
+        for (let k = 0; k < p; k++) if (k !== i) {
+          const f = A[k][i] / A[i][i]
+          for (let j = i; j <= p; j++) A[k][j] -= f * A[i][j]
+        }
+      }
+      return A.map((row, i) => row[p] / row[i])
+    }
+
+    function mmmFit(d){
+      const W = MMM.weeks
+      const decays = [0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7]
+      const o1 = decays, o2 = decays, o3 = decays
+      const feats = MMM.channels.map(c => decays.map(dc => curve(carry(d.spend[c.key], dc))))
+      let best = null
+      for (let a = 0; a < o1.length; a++) for (let b = 0; b < o2.length; b++) for (let c = 0; c < o3.length; c++) {
+        const X = Array.from({ length: W }, (_, t) => [1, Math.sin(2 * Math.PI * t / 52), Math.cos(2 * Math.PI * t / 52), feats[0][a][t], feats[1][b][t], feats[2][c][t]])
+        const beta = ols(X, d.sales)
+        if (beta.slice(3).some(v => v < 0)) continue
+        const fit = X.map(row => row.reduce((s, v, j) => s + v * beta[j], 0))
+        const sse = fit.reduce((s, f, t) => s + (f - d.sales[t]) ** 2, 0)
+        if (!best || sse < best.sse) best = { sse, beta, fit, X, pick: [o1[a], o2[b], o3[c]] }
+      }
+      const mean = d.sales.reduce((a, b) => a + b) / W
+      best.r2 = 1 - best.sse / d.sales.reduce((s, v) => s + (v - mean) ** 2, 0)
+      best.channels = MMM.channels.map((c, i) => ({ ...c, decayFit: best.pick[i], strengthFit: best.beta[3 + i],
+        contrib: best.X.map(row => row[3 + i] * best.beta[3 + i]) }))
+      best.baseline = best.X.map(row => row[0] * best.beta[0] + row[1] * best.beta[1] + row[2] * best.beta[2])
+      return best
+    }
+
+    // Weekly sign-ups a channel brings at a steady weekly spend, per the fitted model.
+    const steady = (c, x) => c.strengthFit * Math.sqrt(x / (1 - c.decayFit) / 1000)
+
+    // Same total budget, spread so the next dollar earns the same everywhere,
+    // with no channel moving more than 30% in one go.
+    function mmmPlan(chs, now){
+      const total = now.reduce((a, b) => a + b)
+      const marg = (c, x) => (steady(c, x + 50) - steady(c, x)) / 50
+      const at = lam => chs.map((c, i) => {
+        let lo = now[i] * 0.7, hi = now[i] * 1.3
+        if (marg(c, lo) < lam) return lo
+        if (marg(c, hi) > lam) return hi
+        for (let k = 0; k < 60; k++) { const m = (lo + hi) / 2; if (marg(c, m) > lam) lo = m; else hi = m }
+        return (lo + hi) / 2
+      })
+      let lo = 0, hi = 1
+      for (let k = 0; k < 80; k++) { const m = (lo + hi) / 2; if (at(m).reduce((a, b) => a + b) > total) lo = m; else hi = m }
+      const plan = at((lo + hi) / 2).map(x => Math.round(x / 250) * 250)
+      // Rounding can leave the total a few hundred dollars off; settle it on the channel that moved most.
+      const diff = total - plan.reduce((a, b) => a + b)
+      const big = plan.map((x, i) => Math.abs(x - now[i])).reduce((bi, v, i, arr) => v > arr[bi] ? i : bi, 0)
+      plan[big] += diff
+      return plan
+    }
+
+    function mmmVisuals(){
+      const d = mmmData(), f = mmmFit(d), W = MMM.weeks
+      const sum = a => a.reduce((x, y) => x + y, 0)
+
+      // Chart: real weekly sign-ups vs. the model's line, YouTube bursts shaded.
+      const vw = 640, vh = 180, pad = 26
+      const lo = Math.min(...d.sales, ...f.fit) - 20, hi = Math.max(...d.sales, ...f.fit) + 20
+      const xs = t => pad + t * (vw - pad - 6) / (W - 1), ys = v => vh - 18 - (v - lo) / (hi - lo) * (vh - 30)
+      const line = arr => arr.map((v, t) => `${xs(t).toFixed(1)},${ys(v).toFixed(1)}`).join(' ')
+      const bursts = d.spend.youtube.map((v, t) => v > 0 ? `<rect x="${(xs(t) - 3).toFixed(1)}" y="6" width="${((vw - pad - 6) / (W - 1)).toFixed(1)}" height="${vh - 24}" fill="var(--s5)" opacity=".09"/>` : '').join('')
+      const chart = `
+        <svg viewBox="0 0 ${vw} ${vh}" style="width:100%;height:auto;display:block" role="img" aria-label="Weekly sign-ups over two years, real and modeled">
+          ${bursts}
+          <polyline points="${line(d.sales)}" fill="none" stroke="var(--muted)" stroke-width="1.5" opacity=".7"/>
+          <polyline points="${line(f.fit)}" fill="none" stroke="var(--accent)" stroke-width="2"/>
+          <text x="${pad}" y="${vh - 3}" font-size="10" fill="var(--muted)">Week 1</text>
+          <text x="${vw - 6}" y="${vh - 3}" font-size="10" fill="var(--muted)" text-anchor="end">Week ${W}</text>
+        </svg>`
+
+      // Where the sign-ups came from.
+      const totals = [{ label: 'Baseline', note: 'would happen with no ads', n: sum(f.baseline), spend: 0, color: 'var(--muted)' }]
+        .concat(f.channels.map(c => ({ label: c.label, note: '', n: sum(c.contrib), spend: sum(d.spend[c.key]), color: c.color })))
+      const all = sum(d.sales), tMax = Math.max(...totals.map(t => t.n))
+      const split = totals.map(t => `
+        <div class="lbl">${t.label}<small>${t.spend ? `${usd(t.spend / t.n)} per sign-up` : t.note}</small></div>
+        <div class="viz-cell" data-tip="${t.label}: ${Math.round(t.n).toLocaleString('en-US')} sign-ups over two years (${Math.round(t.n / all * 100)}%)">
+          <div class="viz-bar hi" style="width:${(t.n / tMax * 70).toFixed(1)}%;background:${t.color}"></div>
+          <span class="viz-val">${Math.round(t.n).toLocaleString('en-US')} (${Math.round(t.n / all * 100)}%)</span>
+        </div>`).join('')
+
+      // Check against the answer I hid in the data.
+      const truth = MMM.channels.map(c => sum(d.effect[c.key]))
+      const cMax = Math.max(...truth, ...f.channels.map(c => sum(c.contrib)))
+      const check = f.channels.map((c, i) => {
+        const found = sum(c.contrib), err = Math.round((found / truth[i] - 1) * 100)
+        return `
+        <div class="lbl">${c.label}<small>model is ${err === 0 ? 'spot on' : `${Math.abs(err)}% ${err > 0 ? 'high' : 'low'}`}</small></div>
+        <div>
+          <div class="viz-cell" data-tip="True effect I built into the data: ${Math.round(truth[i]).toLocaleString('en-US')}"><div class="viz-bar" style="width:${(truth[i] / cMax * 70).toFixed(1)}%"></div><span class="viz-val">${Math.round(truth[i]).toLocaleString('en-US')} true</span></div>
+          <div class="viz-cell" data-tip="What the model found: ${Math.round(found).toLocaleString('en-US')}"><div class="viz-bar hi" style="width:${(found / cMax * 70).toFixed(1)}%"></div><span class="viz-val">${Math.round(found).toLocaleString('en-US')} found</span></div>
+        </div>`
+      }).join('')
+      const errs = f.channels.map((c, i) => Math.abs(sum(c.contrib) / truth[i] - 1))
+      const worst = Math.round(Math.max(...errs) * 100)
+      const worstName = f.channels[errs.indexOf(Math.max(...errs))].label
+
+      // What the next $1,000 a week buys, and the budget plan.
+      const now = MMM.channels.map(c => Math.round(sum(d.spend[c.key]) / W / 250) * 250)
+      const plan = mmmPlan(f.channels, now)
+      const next = f.channels.map((c, i) => steady(c, now[i] + 1000) - steady(c, now[i]))
+      const nMax = Math.max(...next)
+      const nextRows = f.channels.map((c, i) => `
+        <div class="lbl">${c.label}<small>spending ${usd(now[i])}/week now</small></div>
+        <div class="viz-cell" data-tip="${c.label}: an extra $1,000 a week brings about ${next[i].toFixed(1)} more sign-ups a week"><div class="viz-bar hi" style="width:${(next[i] / nMax * 70).toFixed(1)}%;background:${c.color}"></div><span class="viz-val">+${next[i].toFixed(1)} sign-ups</span></div>`).join('')
+      const before = sum(f.channels.map((c, i) => steady(c, now[i]))), after = sum(f.channels.map((c, i) => steady(c, plan[i])))
+      const planRows = f.channels.map((c, i) => {
+        const ch = plan[i] - now[i], dir = ch > 0 ? 'up' : ch < 0 ? 'down' : ''
+        return `<tr><td><i class="viz-swatch" style="background:${c.color}"></i>${c.label}</td><td class="n">${usd(now[i])}</td><td class="n">${usd(plan[i])}</td><td class="n chg ${dir}">${ch > 0 ? '+' : ch < 0 ? '−' : ''}${ch ? usd(Math.abs(ch)) : '—'}</td></tr>`
+      }).join('')
+      const gain = after - before
+
+      return `
+        <div class="viz-note">Made-up example: a subscription company spends about ${usd(sum(now))} a week on Google Search, Meta, and YouTube, and tracks sign-ups every week for two years. I made the data up on purpose, so I know the right answer and can check the model against it.</div>
+
+        <div class="viz-fig">
+          <h3>The idea in one sentence</h3>
+          <p class="viz-sub">Line up two years of weekly ad spend next to weekly sales, and work out how much sales go up when each channel spends more, after setting aside the sales that would happen anyway.</p>
+          <ol class="viz-flow">
+            <li><b>Collect</b>Weekly spend per channel and weekly sales</li>
+            <li><b>Shape</b>Ads keep working for a while, and each extra dollar does less</li>
+            <li><b>Fit</b>A regression splits sales into baseline and each channel</li>
+            <li><b>Check</b>Does it match a known answer or a lift test?</li>
+            <li><b>Plan</b>Move money to where the next dollar does most</li>
+          </ol>
+        </div>
+
+        <div class="viz-fig">
+          <h3>Step 1–3: the model's line follows real sales (it explains ${Math.round(f.r2 * 100)}% of the ups and downs)</h3>
+          <p class="viz-sub">Grey is real weekly sign-ups; green is the model. Pink bands are weeks YouTube ads ran. Turning YouTube on and off is what lets the model see its effect.</p>
+          <div class="viz-legend"><span><i style="background:var(--muted)"></i>Real sign-ups</span><span><i style="background:var(--accent)"></i>Model</span><span><i style="background:var(--s5);opacity:.3"></i>YouTube running</span></div>
+          ${chart}
+          <p class="viz-take">Two shapes go in before the fit. <b>Carryover:</b> an ad seen this week still nudges people next week (the model found YouTube lingers longest and Search the least). <b>Diminishing returns:</b> doubling spend doesn't double sign-ups.</p>
+        </div>
+
+        <div class="viz-fig">
+          <h3>Where the sign-ups came from</h3>
+          <p class="viz-sub">Two years, ${all.toLocaleString('en-US')} sign-ups in total. About ${Math.round(sum(f.baseline) / all * 100)}% would have happened with no ads at all, which no ad platform will ever tell you.</p>
+          <div class="viz-rows">${split}</div>
+        </div>
+
+        <div class="viz-fig">
+          <h3>Step 4: did the model get it right?</h3>
+          <p class="viz-sub">Because I made up the data, I know how many sign-ups each channel really caused. In real life there's no answer key, so this is where I'd compare against a lift test instead.</p>
+          <div class="viz-rows viz-pair">${check}</div>
+          <p class="viz-take">Every channel lands within ${worst}% of the truth: good enough to move budget, not good enough to bet everything. The biggest miss is ${worstName}, so before moving much money into it I'd confirm it with a lift test.</p>
+        </div>
+
+        <div class="viz-fig">
+          <h3>Step 5: what the next $1,000 a week buys</h3>
+          <p class="viz-sub">Not "which channel is best on average," but "where does one more dollar do the most right now."</p>
+          <div class="viz-rows">${nextRows}</div>
+          <div class="viz-table-wrap"><table class="viz-table" style="margin-top:14px">
+            <thead><tr><th>Channel</th><th class="n">Weekly spend now</th><th class="n">Suggested</th><th class="n">Change</th></tr></thead>
+            <tbody>${planRows}</tbody>
+          </table></div>
+          <p class="viz-take">Same total budget, no channel moved more than 30%. The model expects about ${gain.toFixed(0)} more sign-ups a week (${Math.round(gain * 52).toLocaleString('en-US')} a year) for the same money. I'd move it in steps and check that sales actually respond.</p>
+        </div>
+      `
+    }
+
+    function renderMmmCase(){
+      document.getElementById('app').innerHTML = caseStudy({
+        title: 'Media Mix Model',
+        subtitle: 'How much do sales go up when we spend more on each channel?',
+        visuals: mmmVisuals(),
+        problem: 'Click-based attribution only sees people who click, and it can\'t say what would have happened without the ads. A media mix model (MMM) skips clicks entirely. It looks at weekly spend and weekly sales over time and asks: when a channel spent more, did sales go up, and by how much? It works even when tracking is blocked, and it covers channels like TV or YouTube where people rarely click.',
+        approachTitle: 'How the model works',
+        architecture: [
+          'Collect two years of weekly spend per channel and weekly sales (here: sign-ups). More weeks and more variety in spend make a better model.',
+          'Carryover: an ad keeps working for a few weeks. I add a share of last week\'s ad pressure to this week\'s.',
+          'Diminishing returns: each extra dollar buys a bit less. I bend each channel\'s spend into a curve that flattens out.',
+          'Fit a regression of weekly sales on the shaped spend plus a seasonal pattern. The model tries a few carryover and curve settings per channel and keeps the ones that match sales best.',
+          'Split sales into "baseline" (would happen anyway) and each channel\'s share, then check the result: here against the known answer, in real life against a lift test (see <a href="#/project/attribution" data-link>From Attribution to Ad Spend</a>).',
+          'Move budget toward the channel where the next dollar does the most, in capped steps, and measure again.',
+        ],
+        tradeoffs: [
+          'I kept the model simple: a plain regression and a small grid of settings. Tools like Google\'s Meridian or Meta\'s Robyn do the same thing with more statistics. The simple version is easy to explain and to check.',
+          'The model needs spend that moves around. If a channel spends the same every week, no model can tell what it does. That\'s why I\'d plan on/off bursts or regional tests.',
+          'MMM is for big, quarterly budget decisions. Day-to-day bidding still runs on platform data, and lift tests keep both honest.',
+        ],
+        stack: ['JavaScript', 'Regression', 'Media mix modeling', 'Budget planning'],
+        status: 'An example with made-up data, running live in your browser. Every number on this page is computed when it loads',
+        link: '<a href="#/project/attribution" data-link>see From Attribution to Ad Spend</a>',
+      })
     }
 
     // One shared hover/focus tooltip for any [data-tip] element.
