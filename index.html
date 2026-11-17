@@ -215,6 +215,9 @@
       '/project/chefai': renderChefAICase,
       '/project/attribution': renderAttributionCase,
       '/project/mmm': renderMmmCase,
+      '/project/lead-scoring': renderLeadScoringCase,
+      '/project/crm-cleanup': renderCrmCleanupCase,
+      '/project/pipeline-forecast': renderPipelineCase,
       '/project/utm-journeys': renderUtmCase,
       '/project/tensorfit': renderTensorfitCase,
       '/project/mushroom-classifier': renderMushroomCase,
@@ -433,6 +436,28 @@
               'Naming rules for campaign links, checked in code, plus a live dashboard of how visitors move through this site. Make a tagged link and watch your own visit show up.',
               'Live on this site',
               '#/project/utm-journeys'
+            )}
+          </div>
+
+          <div class="section-title" style="margin-top:22px;font-size:14px;color:var(--muted);text-transform:uppercase;letter-spacing:0.04em">CRM &amp; Revenue Operations</div>
+          <div style="display:grid;gap:12px;margin-top:10px">
+            ${projectCard(
+              'Lead Scoring and Routing',
+              'Points for the things that made past leads buy, checked on leads the score never saw, then rules that send each lead to the right rep. Score your own lead on the page.',
+              'Example with made-up numbers',
+              '#/project/lead-scoring'
+            )}
+            ${projectCard(
+              'CRM Cleanup and Enrichment',
+              'A messy contact list from three sources, cleaned to one record per person with a few strict matching rules, then filled in and tiered. Checked against the true number of people.',
+              'Example with made-up numbers',
+              '#/project/crm-cleanup'
+            )}
+            ${projectCard(
+              'Pipeline Health and Forecast',
+              'Four simple checks find deals that have gone quiet. Counting them for less gives a forecast that lands close to what really closed.',
+              'Example with made-up numbers',
+              '#/project/pipeline-forecast'
             )}
           </div>
 
@@ -999,6 +1024,570 @@ ${visuals ? `
         stack: ['JavaScript', 'Regression', 'Media mix modeling', 'Budget planning'],
         status: 'An example with made-up data, running live in your browser. Every number on this page is computed when it loads',
         link: '<a href="#/project/attribution" data-link>see From Attribution to Ad Spend</a>',
+      })
+    }
+
+    // ---------- Shared helpers for the three CRM / RevOps case studies ----------
+    const opsSum = a => a.reduce((x, y) => x + y, 0)
+    const opsPct = (a, b) => b ? Math.round(a / b * 100) : 0
+    const opsK = n => n >= 1e6 ? '$' + (n / 1e6).toFixed(2) + 'M' : '$' + Math.round(n / 1000) + 'K'
+
+    // ======================= 1. Lead scoring and routing =======================
+    // Made-up year of inbound leads for a B2B software company. Each lead has a
+    // hidden chance of becoming a deal; the score never sees that chance, only
+    // which signals the lead has. That hidden chance is the answer key.
+    const LS = {
+      n: 4000,
+      signals: [
+        { key: 'demo',    label: 'Asked for a demo',          kind: 'Behavior', share: .12, w: 1.8 },
+        { key: 'size',    label: 'Company has 50+ employees', kind: 'Fit',      share: .45, w: 0.9 },
+        { key: 'pricing', label: 'Visited the pricing page',  kind: 'Behavior', share: .30, w: 1.0 },
+        { key: 'senior',  label: 'Director or above',         kind: 'Fit',      share: .35, w: 0.7 },
+        { key: 'industry',label: 'In a target industry',      kind: 'Fit',      share: .50, w: 0.6 },
+        { key: 'webinar', label: 'Attended a webinar',        kind: 'Behavior', share: .15, w: 0.5 },
+        { key: 'emails',  label: 'Opened 3+ emails',          kind: 'Behavior', share: .40, w: 0.4 },
+        { key: 'free',    label: 'Used a Gmail/Yahoo address',kind: 'Fit',      share: .25, w: -1.0 },
+      ],
+      base: -4.2,
+    }
+
+    function lsData(){
+      const r = mmmRng(11)
+      return Array.from({ length: LS.n }, (_, i) => {
+        const lead = { id: i, product: r() < .3 ? 'Enterprise' : 'Starter' }
+        let z = LS.base
+        LS.signals.forEach(s => { lead[s.key] = r() < s.share; if (lead[s.key]) z += s.w })
+        lead.p = 1 / (1 + Math.exp(-z))
+        lead.won = r() < lead.p
+        return lead
+      })
+    }
+
+    // Points per signal = how many percentage points it adds to the close rate
+    // (close rate with the signal minus close rate without it), learned on half the leads.
+    function lsPoints(train){
+      const pts = {}
+      LS.signals.forEach(s => {
+        const w = train.filter(l => l[s.key]), wo = train.filter(l => !l[s.key])
+        const rw = w.filter(l => l.won).length / w.length, rwo = wo.filter(l => l.won).length / wo.length
+        pts[s.key] = { rw, rwo, pts: Math.round((rw - rwo) * 100) }
+      })
+      return pts
+    }
+    const lsScore = (lead, pts) => LS.signals.reduce((s, sg) => s + (lead[sg.key] ? pts[sg.key].pts : 0), 0)
+
+    function lsModel(){
+      const all = lsData()
+      const train = all.filter(l => l.id % 2 === 0), test = all.filter(l => l.id % 2 === 1)
+      const pts = lsPoints(train)
+      const trainScores = train.map(l => lsScore(l, pts)).sort((a, b) => b - a)
+      const cutA = trainScores[Math.floor(train.length * .2) - 1]
+      const cutB = trainScores[Math.floor(train.length * .5) - 1]
+      const tier = s => s >= cutA ? 'A' : s >= cutB ? 'B' : 'C'
+      test.forEach(l => { l.score = lsScore(l, pts); l.tier = tier(l.score) })
+      return { all, train, test, pts, cutA, cutB, tier }
+    }
+
+    function lsRoute(lead, tier){
+      if (tier === 'A' && lead.product === 'Enterprise') return 'Enterprise specialist, call within 5 minutes'
+      if (tier === 'A') return 'Next sales rep in the round robin, call within 5 minutes'
+      if (tier === 'B') return 'SDR round robin, follow up same day'
+      return 'Nurture emails until they show more interest'
+    }
+
+    function lsVisuals(){
+      const m = lsModel(), T = m.test, deals = T.filter(l => l.won).length
+      const sigRows = LS.signals.map(s => {
+        const p = m.pts[s.key]
+        return `<tr><td>${s.label}</td><td>${s.kind}</td><td class="n">${(p.rw * 100).toFixed(1)}%</td><td class="n">${(p.rwo * 100).toFixed(1)}%</td><td class="n chg ${p.pts > 0 ? 'up' : 'down'}">${p.pts > 0 ? '+' : '−'}${Math.abs(p.pts)}</td></tr>`
+      }).join('')
+
+      // Check on the half of the leads the points never saw.
+      const topN = Math.round(T.length * .2)
+      const byScore = [...T].sort((a, b) => b.score - a.score || a.id - b.id).slice(0, topN)
+      const byTruth = [...T].sort((a, b) => b.p - a.p).slice(0, topN)
+      const caught = byScore.filter(l => l.won).length, best = byTruth.filter(l => l.won).length
+      const random = Math.round(deals * .2)
+      const cmp = [
+        { label: 'Random 20%', note: 'no score at all', n: random, hi: false },
+        { label: 'Top 20% by my score', note: 'simple points', n: caught, hi: true },
+        { label: 'Top 20% by the answer key', note: 'best any score could do', n: best, hi: false },
+      ]
+      const cMax = Math.max(...cmp.map(c => c.n))
+      const cmpRows = cmp.map(c => `
+        <div class="lbl">${c.label}<small>${c.note}</small></div>
+        <div class="viz-cell" data-tip="${c.label}: ${c.n} of ${deals} deals (${opsPct(c.n, deals)}%)"><div class="viz-bar ${c.hi ? 'hi' : ''}" style="width:${(c.n / cMax * 70).toFixed(1)}%"></div><span class="viz-val">${c.n} of ${deals} deals (${opsPct(c.n, deals)}%)</span></div>`).join('')
+
+      const tiers = ['A', 'B', 'C'].map(t => {
+        const ls = T.filter(l => l.tier === t), w = ls.filter(l => l.won).length
+        return { t, n: ls.length, w, rate: w / ls.length }
+      })
+      const rMax = Math.max(...tiers.map(t => t.rate))
+      const tierRows = tiers.map(t => `
+        <div class="lbl">Tier ${t.t}<small>${t.n.toLocaleString('en-US')} leads (${opsPct(t.n, T.length)}%)</small></div>
+        <div class="viz-cell" data-tip="Tier ${t.t}: ${t.w} deals from ${t.n} leads"><div class="viz-bar hi" style="width:${(t.rate / rMax * 70).toFixed(1)}%;opacity:${t.t === 'A' ? 1 : t.t === 'B' ? .7 : .4}"></div><span class="viz-val">${(t.rate * 100).toFixed(1)}% become deals</span></div>`).join('')
+      const aVsC = (tiers[0].rate / tiers[2].rate).toFixed(0)
+
+      const queues = {}
+      T.forEach(l => { const q = lsRoute(l, l.tier); queues[q] = queues[q] || { n: 0, w: 0 }; queues[q].n++; if (l.won) queues[q].w++ })
+      const qRows = Object.entries(queues).map(([q, v]) => `<tr><td>${q}</td><td class="n">${v.n.toLocaleString('en-US')}</td><td class="n">${v.w}</td><td class="n">${opsPct(v.w, deals)}%</td></tr>`).join('')
+
+      const boxes = LS.signals.map(s => `<label style="display:flex;gap:8px;align-items:center;font-size:13px;color:var(--ink)"><input type="checkbox" data-ls="${s.key}"> ${s.label} <span class="viz-val">${m.pts[s.key].pts > 0 ? '+' : '−'}${Math.abs(m.pts[s.key].pts)}</span></label>`).join('')
+
+      return `
+        <div class="viz-note">Made-up example: a B2B software company gets ${LS.n.toLocaleString('en-US')} inbound leads a year and ${opsPct(m.all.filter(l => l.won).length, LS.n)}% become deals. I gave every lead a hidden chance of buying, so I know which leads were really good and can check the score against that.</div>
+
+        <div class="viz-fig">
+          <h3>The idea in one sentence</h3>
+          <p class="viz-sub">Give each lead points for the things that made past leads buy, check the points on leads they've never seen, then send the best leads to the right rep first.</p>
+          <ol class="viz-flow">
+            <li><b>Collect</b>Fit (who they are) and behavior (what they did) for past leads</li>
+            <li><b>Points</b>Each signal earns what it added to the close rate</li>
+            <li><b>Check</b>Test on leads the points never saw</li>
+            <li><b>Tier</b>A = top 20%, B = next 30%, C = the rest</li>
+            <li><b>Route</b>Send each tier to the right person, fast</li>
+          </ol>
+        </div>
+
+        <div class="viz-fig">
+          <h3>Step 1–2: how many points each signal earns</h3>
+          <p class="viz-sub">Learned on half the leads. Points = close rate with the signal minus close rate without it, in percentage points. A demo request is worth the most; a Gmail address costs points.</p>
+          <div class="viz-table-wrap"><table class="viz-table">
+            <thead><tr><th>Signal</th><th>Type</th><th class="n">Close rate with</th><th class="n">Without</th><th class="n">Points</th></tr></thead>
+            <tbody>${sigRows}</tbody>
+          </table></div>
+        </div>
+
+        <div class="viz-fig">
+          <h3>Step 3: does the score find the deals?</h3>
+          <p class="viz-sub">Checked on the other ${T.length.toLocaleString('en-US')} leads, which the points never saw. If reps only had time for 1 lead in 5, how many of the ${deals} deals would they reach?</p>
+          <div class="viz-rows">${cmpRows}</div>
+          <p class="viz-take">The top 20% by score holds ${opsPct(caught, deals)}% of the deals, against ${opsPct(best, deals)}% for a perfect score built from the answer key. Simple points get most of the way there, and anyone can read them.</p>
+        </div>
+
+        <div class="viz-fig">
+          <h3>Step 4: the tiers really are different</h3>
+          <p class="viz-sub">Share of leads in each tier that became deals (same unseen half).</p>
+          <div class="viz-rows">${tierRows}</div>
+          <p class="viz-take">A tier leads close about ${aVsC}× as often as C tier leads. That gap is what justifies a 5-minute call for A and an email nurture for C.</p>
+        </div>
+
+        <div class="viz-fig">
+          <h3>Step 5: routing rules</h3>
+          <p class="viz-sub">The same rule I built at work: leads for a product go to the reps who sell it best; everyone else goes into a round robin so work is shared evenly.</p>
+          <div class="viz-table-wrap"><table class="viz-table">
+            <thead><tr><th>Goes to</th><th class="n">Leads</th><th class="n">Deals</th><th class="n">Share of deals</th></tr></thead>
+            <tbody>${qRows}</tbody>
+          </table></div>
+        </div>
+
+        <div class="viz-fig">
+          <h3>Try it: score a lead</h3>
+          <p class="viz-sub">Tick what you know about a lead. A tier starts at ${m.cutA} points, B at ${m.cutB}.</p>
+          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:6px 16px">${boxes}</div>
+          <label style="display:flex;gap:8px;align-items:center;font-size:13px;margin-top:8px">Interested in <select id="ls-product"><option>Starter</option><option>Enterprise</option></select></label>
+          <p class="viz-take" id="ls-out" aria-live="polite"></p>
+        </div>
+      `
+    }
+
+    function renderLeadScoringCase(){
+      document.getElementById('app').innerHTML = caseStudy({
+        title: 'Lead Scoring and Routing',
+        subtitle: 'Which leads should sales call first, and who should call them?',
+        visuals: lsVisuals(),
+        problem: 'Sales teams get more leads than they can call, so they call whoever came in last, or whoever looks big. Good leads wait hours and go cold. A lead score ranks every lead by how likely it is to buy, and routing rules send each one to the right person fast. Both live in the CRM (I\'ve built them in HubSpot), so they run on every lead without anyone deciding by hand.',
+        approachTitle: 'Doing this in a CRM',
+        architecture: [
+          'Pull a year of past leads with their fit fields (company size, industry, job title, email domain) and behavior (demo request, pricing page, email opens, webinars), plus whether each became a deal.',
+          'Give each signal points equal to what it added to the close rate. Learn the points on half the leads and check them on the other half.',
+          'Set tier cut-offs (A = top 20%, B = next 30%) and write the score into a CRM property so every lead is scored the moment it arrives.',
+          'Route by tier and product: product-specific leads go to the reps who sell that product best, other hot leads go to a round robin, and C leads go to an email nurture.',
+          'Every quarter, re-check: do A leads still close more often than B and C? If not, re-learn the points.',
+        ],
+        tradeoffs: [
+          `Points instead of a machine-learning model. A logistic regression would squeeze out a little more, but reps trust a score they can read ("demo request: +${lsModel().pts.demo.pts} points"), and marketing can explain why a lead is A tier.`,
+          'Fit and behavior in one score. Some teams keep two scores; one number is easier to route on and to explain.',
+          'The check uses leads the points never saw. Scoring the same leads you learned from always looks better than it really is.',
+        ],
+        stack: ['JavaScript', 'HubSpot lead scoring', 'Lead routing', 'Holdout testing'],
+        status: 'An example with made-up data, running live in your browser. Every number on this page is computed when it loads',
+      })
+      const m = lsModel(), pts = m.pts
+      const out = document.getElementById('ls-out')
+      const update = () => {
+        const lead = { product: document.getElementById('ls-product').value }
+        document.querySelectorAll('[data-ls]').forEach(b => { lead[b.dataset.ls] = b.checked })
+        const s = lsScore(lead, pts), t = m.tier(s)
+        out.innerHTML = `Score <b>${s}</b> → <b>Tier ${t}</b> → ${lsRoute(lead, t)}.`
+      }
+      document.querySelectorAll('[data-ls], #ls-product').forEach(el => el.addEventListener('change', update))
+      update()
+    }
+
+    // ======================= 2. CRM cleanup and enrichment =======================
+    // Made-up contact list pulled from three sources. Each record carries the
+    // id of the real person it belongs to (hidden from the matching), so the
+    // cleanup can be checked against the true number of people.
+    const CRM = {
+      first: [['Robert', 'Bob'], ['William', 'Bill'], ['Elizabeth', 'Liz'], ['Katherine', 'Kate'], ['Michael', 'Mike'], ['James', 'Jim'], ['Jennifer', 'Jen'], ['Thomas', 'Tom'], ['Daniel', 'Dan'], ['Margaret', 'Maggie'], ['Maria'], ['Priya'], ['Wei'], ['Aisha'], ['Carlos'], ['Olivia'], ['Noah'], ['Grace'], ['Samuel', 'Sam'], ['Rebecca', 'Becky']],
+      last: ['Nguyen', 'Patel', 'Garcia', 'Smith', 'Johnson', 'Kim', 'Brown', 'Lopez', 'Walker', 'Young', 'Hall', 'Allen', 'Wright', 'Scott', 'Green', 'Baker', 'Adams', 'Nelson', 'Hill', 'Ramirez'],
+      w1: ['Blue', 'Summit', 'Harbor', 'Pine', 'Atlas', 'Cedar', 'North', 'Iron', 'Bright', 'Silver'],
+      w2: ['Logistics', 'Health', 'Foods', 'Labs', 'Freight', 'Dental', 'Capital', 'Builders', 'Media', 'Systems'],
+      industries: ['Logistics', 'Healthcare', 'Food & beverage', 'Software', 'Logistics', 'Healthcare', 'Financial services', 'Construction', 'Media', 'Software'],
+      target: ['Logistics', 'Healthcare', 'Software'],
+    }
+
+    function crmData(){
+      const r = mmmRng(23), pick = a => a[Math.floor(r() * a.length)]
+      const companies = []
+      CRM.w1.forEach((a, i) => CRM.w2.forEach((b, j) => companies.push({
+        name: `${a} ${b}`, domain: `${a}${b}.com`.toLowerCase(), industry: CRM.industries[j],
+        employees: Math.round(20 + 900 * r() ** 2), mainLine: `919555${String(1000 + i * 10 + j).slice(-4)}`,
+      })))
+      const people = [], records = []
+      companies.forEach(co => {
+        const usedF = new Set(), usedL = new Set()
+        for (let k = 0; k < 4; k++) {
+          // Coworkers get different first and last names, so two real people never look identical.
+          let f, last
+          do { f = pick(CRM.first) } while (usedF.has(f[0])); usedF.add(f[0])
+          do { last = pick(CRM.last) } while (usedL.has(last)); usedL.add(last)
+          const p = { id: people.length, f, last, co, phone: `919${String(2000000 + Math.floor(r() * 7999999))}`,
+            title: pick(['Director of Operations', 'VP Finance', 'Office Manager', 'Owner', 'Operations Manager', 'CFO', 'Buyer']) }
+          people.push(p)
+          // Web form: clean record, but no industry or size.
+          if (r() < .8) records.push({ pid: p.id, source: 'Web form', first: f[0], last, email: `${f[0]}.${last}@${co.domain}`.toLowerCase(),
+            phone: p.phone, company: co.name, title: p.title, updated: 3 })
+          // Trade show list: shouting caps, formatted phone (sometimes the front desk), "Inc."
+          if (r() < .55) records.push({ pid: p.id, source: 'Trade show', first: f[0].toUpperCase(), last: (r() < .12 ? last.slice(0, -1) : last).toUpperCase(),
+            email: `${f[0]}.${last}@${co.domain}`.toUpperCase(),
+            phone: (ph => `(${ph.slice(0, 3)}) ${ph.slice(3, 6)}-${ph.slice(6)}`)(r() < .3 ? co.mainLine : p.phone),
+            company: `${co.name} Inc.`, title: '', updated: 1 })
+          // Sales import: nickname, dotted phone, ", LLC", sometimes a personal Gmail.
+          if (r() < .45) records.push({ pid: p.id, source: 'Sales import', first: f[1] || f[0], last,
+            email: r() < .35 ? `${(f[1] || f[0]).toLowerCase()}${last.toLowerCase()}${Math.floor(r() * 90 + 10)}@gmail.com` : `${f[0]}.${last}@${co.domain}`.toLowerCase(),
+            phone: (ph => `${ph.slice(0, 3)}.${ph.slice(3, 6)}.${ph.slice(6)}`)(p.phone), company: `${co.name}, LLC`, title: p.title, updated: 2 })
+        }
+      })
+      // Shuffle so duplicates aren't next to each other.
+      for (let i = records.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [records[i], records[j]] = [records[j], records[i]] }
+      records.forEach((x, i) => { x.rid = i })
+      // Some people never made it into any source; only count the ones who did.
+      const present = new Set(records.map(x => x.pid))
+      return { companies, people: people.filter(p => present.has(p.id)), records }
+    }
+
+    const crmNick = {}; CRM.first.forEach(f => f.forEach(n => { crmNick[n.toLowerCase()] = f[0].toLowerCase() }))
+    function crmStd(x){
+      const phone = x.phone.replace(/\D/g, '').slice(-10)
+      const company = x.company.toLowerCase().replace(/[.,]/g, '').replace(/\b(inc|llc|corp|co)\b/g, '').trim().replace(/\s+/g, ' ')
+      const first = x.first.toLowerCase()
+      return { email: x.email.trim().toLowerCase(), phone, company, first: crmNick[first] || first, last: x.last.toLowerCase(),
+        domain: x.email.split('@')[1].toLowerCase() }
+    }
+
+    // Union-find over the records, one rule at a time; counts how many records each rule merged.
+    function crmMatch(recs, rules){
+      const parent = recs.map((_, i) => i)
+      const find = i => parent[i] === i ? i : (parent[i] = find(parent[i]))
+      const merged = rules.map(() => 0)
+      rules.forEach((rule, ri) => {
+        const seen = new Map()
+        recs.forEach((x, i) => {
+          const key = rule.key(x.std); if (!key) return
+          if (seen.has(key)) { const a = find(i), b = find(seen.get(key)); if (a !== b) { parent[a] = b; merged[ri]++ } }
+          else seen.set(key, i)
+        })
+      })
+      const clusters = new Map()
+      recs.forEach((x, i) => { const c = find(i); if (!clusters.has(c)) clusters.set(c, []); clusters.get(c).push(x) })
+      const groups = [...clusters.values()]
+      const wrong = groups.filter(g => new Set(g.map(x => x.pid)).size > 1)
+      const split = new Map(); groups.forEach(g => new Set(g.map(x => x.pid)).forEach(pid => split.set(pid, (split.get(pid) || 0) + 1)))
+      return { groups, merged, wrong: wrong.length, missed: [...split.values()].filter(n => n > 1).length }
+    }
+
+    const CRM_RULES = [
+      { label: 'Same email', key: s => s.email },
+      { label: 'Same phone and last name', key: s => s.phone + '|' + s.last },
+      { label: 'Same first name, last name and company', key: s => s.first + '|' + s.last + '|' + s.company },
+    ]
+
+    function crmModel(){
+      const d = crmData()
+      d.records.forEach(x => { x.std = crmStd(x) })
+      const res = crmMatch(d.records, CRM_RULES)
+      const phoneOnly = crmMatch(d.records, [CRM_RULES[0], { label: 'Same phone', key: s => s.phone }, CRM_RULES[2]])
+      // Merge each group into one "golden" record: newest value wins, blanks get filled.
+      const byDomain = new Map(d.companies.map(c => [c.domain, c]))
+      const byName = new Map(d.companies.map(c => [c.name.toLowerCase(), c]))
+      const golden = res.groups.map(g => {
+        const s = [...g].sort((a, b) => b.updated - a.updated)
+        const val = k => (s.find(x => x[k]) || {})[k] || ''
+        const work = s.find(x => !x.std.domain.includes('gmail'))
+        const co = byName.get(s[0].std.company) || (work && byDomain.get(work.std.domain))
+        const tier = co ? ((co.employees >= 200) + CRM.target.includes(co.industry) === 2 ? 'A' : (co.employees >= 200) || CRM.target.includes(co.industry) ? 'B' : 'C') : 'C'
+        return { first: s.find(x => x.source !== 'Sales import' && x.source !== 'Trade show')?.first || val('first'),
+          last: val('last'), email: (work || s[0]).std.email, phone: s[0].std.phone, company: co ? co.name : val('company'),
+          title: val('title'), industry: co ? co.industry : '', employees: co ? co.employees : '', tier, n: g.length, recs: g }
+      })
+      return { d, res, phoneOnly, golden }
+    }
+
+    function crmVisuals(){
+      const { d, res, phoneOnly, golden } = crmModel(), R = d.records
+      const fmtPhone = ph => `(${ph.slice(0, 3)}) ${ph.slice(3, 6)}-${ph.slice(6)}`
+      const phoneFormats = new Set(R.map(x => x.phone.replace(/\d/g, '9'))).size
+      const tiles = [
+        { k: 'Contact records', a: R.length.toLocaleString('en-US'), b: golden.length.toLocaleString('en-US'), d: `${d.people.length} real people (the answer key)` },
+        { k: 'Missing industry', a: '100%', b: `${opsPct(golden.filter(g => !g.industry).length, golden.length)}%`, d: 'filled from the company record' },
+        { k: 'Phone formats', a: phoneFormats, b: 1, d: 'all digits, one format' },
+        { k: 'Contacts with a tier', a: 0, b: golden.length, d: `${golden.filter(g => g.tier === 'A').length} in Tier A, ready for sales` },
+      ].map(t => `<div class="viz-tile"><div class="k">${t.k}</div><div class="v">${t.a} → ${t.b}</div><div class="d">${t.d}</div></div>`).join('')
+
+      // A messy example: the biggest group, as it came in and as it went out.
+      const ex = [...golden].sort((a, b) => b.n - a.n || (a.recs[0].rid - b.recs[0].rid))[0]
+      const exRows = ex.recs.map(x => `<tr><td>${x.source}</td><td>${x.first} ${x.last}</td><td>${x.email}</td><td>${x.phone}</td><td>${x.company}</td></tr>`).join('')
+
+      const ruleRows = CRM_RULES.map((rl, i) => `
+        <div class="lbl">${rl.label}</div>
+        <div class="viz-cell" data-tip="${rl.label}: merged ${res.merged[i]} duplicate records"><div class="viz-bar hi" style="width:${(res.merged[i] / Math.max(...res.merged) * 70).toFixed(1)}%"></div><span class="viz-val">${res.merged[i]} duplicates</span></div>`).join('')
+      const dupes = R.length - d.people.length, foundDupes = R.length - res.groups.length
+
+      const tierCounts = ['A', 'B', 'C'].map(t => golden.filter(g => g.tier === t).length)
+
+      return `
+        <div class="viz-note">Made-up example: ${R.length.toLocaleString('en-US')} contact records pulled from a web form, a trade show list, and an old sales import. Behind them are only ${d.people.length} real people at ${d.companies.length} companies. I know which record belongs to which person, so I can check the cleanup against the truth.</div>
+
+        <div class="viz-fig">
+          <h3>The idea in one sentence</h3>
+          <p class="viz-sub">Put every field in one format, merge records that are the same person using a few strict rules, fill in what's missing from the company, then sort contacts into tiers sales can act on.</p>
+          <ol class="viz-flow">
+            <li><b>Standardize</b>Lowercase emails, digits-only phones, drop "Inc." and "LLC"</li>
+            <li><b>Match</b>Same email, or same phone + last name, or same name + company</li>
+            <li><b>Merge</b>Keep the newest value, fill blanks from the others</li>
+            <li><b>Enrich</b>Add industry and size from the company</li>
+            <li><b>Tier</b>A, B or C by company size and industry</li>
+          </ol>
+        </div>
+
+        <div class="viz-fig">
+          <h3>Before → after</h3>
+          <div class="viz-tiles">${tiles}</div>
+        </div>
+
+        <div class="viz-fig">
+          <h3>One person, ${ex.n} records</h3>
+          <p class="viz-sub">How the same person arrived from different sources: caps, nicknames, "Inc." vs ", LLC", three phone formats.</p>
+          <div class="viz-table-wrap"><table class="viz-table">
+            <thead><tr><th>Source</th><th>Name</th><th>Email</th><th>Phone</th><th>Company</th></tr></thead>
+            <tbody>${exRows}</tbody>
+          </table></div>
+          <p class="viz-take">After the merge: <b>${ex.first} ${ex.last}</b>, ${ex.email}, ${fmtPhone(ex.phone)}, ${ex.company}, ${ex.title || 'no title'}, ${ex.industry}, ${ex.employees} employees, Tier ${ex.tier}.</p>
+        </div>
+
+        <div class="viz-fig">
+          <h3>Which rule caught what</h3>
+          <p class="viz-sub">Rules run in order, strictest first. Email catches most; the others catch people who changed formats or used a personal address.</p>
+          <div class="viz-rows">${ruleRows}</div>
+        </div>
+
+        <div class="viz-fig">
+          <h3>Did it get it right?</h3>
+          <p class="viz-sub">There were ${dupes} duplicate records. The rules merged ${foundDupes}.</p>
+          <div class="viz-table-wrap"><table class="viz-table">
+            <thead><tr><th>Check against the answer key</th><th class="n">My rules</th><th class="n">If phone alone counted</th></tr></thead>
+            <tbody>
+              <tr><td>Different people wrongly merged</td><td class="n">${res.wrong}</td><td class="n chg up">${phoneOnly.wrong}</td></tr>
+              <tr><td>People still split across 2+ records</td><td class="n">${res.missed}</td><td class="n">${phoneOnly.missed}</td></tr>
+            </tbody>
+          </table></div>
+          <p class="viz-take">Trade show lists often give the company's front-desk number, so "same phone" alone would merge ${phoneOnly.wrong} groups of coworkers into one person. Requiring the last name to match too stops that. ${res.missed === 1 ? 'The 1 person still split has' : `The ${res.missed} people still split have`} a misspelled last name on one record and a personal email on another, so no safe rule can link them. Near-misses like that go to a short review list instead of being merged automatically. A wrong merge is worse than a missed one: it loses a real contact's history.</p>
+        </div>
+
+        <div class="viz-fig">
+          <h3>Enrich and tier</h3>
+          <p class="viz-sub">Each contact gets industry and company size from the company record. Here a lookup table stands in for that step; in real life an AI step (an LLM reading the company's website) or a tool like Clay fills it in, and I spot-check a sample by hand.</p>
+          <div class="viz-rows">${['A', 'B', 'C'].map((t, i) => `
+            <div class="lbl">Tier ${t}<small>${t === 'A' ? '200+ employees and a target industry' : t === 'B' ? 'one of the two' : 'neither'}</small></div>
+            <div class="viz-cell" data-tip="Tier ${t}: ${tierCounts[i]} contacts"><div class="viz-bar hi" style="width:${(tierCounts[i] / Math.max(...tierCounts) * 70).toFixed(1)}%;opacity:${1 - i * .3}"></div><span class="viz-val">${tierCounts[i]} contacts</span></div>`).join('')}
+          </div>
+        </div>
+      `
+    }
+
+    function renderCrmCleanupCase(){
+      document.getElementById('app').innerHTML = caseStudy({
+        title: 'CRM Cleanup and Enrichment',
+        subtitle: 'Turning a messy contact list into one clean record per person',
+        visuals: crmVisuals(),
+        problem: 'Contacts pile into a CRM from forms, events, imports and integrations. The same person ends up in three records with three phone formats, reps call people twice, reports double-count, and nobody trusts the data. At work I cleaned a 500,000-contact list down to about 85,000 that could be emailed compliantly, and cut about 300 contact properties down to 100. This is the method, on a small made-up list you can check.',
+        approachTitle: 'Doing this in a CRM',
+        architecture: [
+          'Standardize first: lowercase emails, digits-only phone numbers, company names without "Inc." or "LLC", nicknames mapped to one name (Bob → Robert). Most duplicates only look different because of formatting.',
+          'Match with a few strict rules, strictest first: same email; same phone and same last name; same first name, last name and company.',
+          'Merge each group into one record: the newest value wins, and blanks are filled from the older records. In HubSpot this is the merge tool or a deduplication workflow; I keep a log of every merge.',
+          'Enrich from the company: industry and size, so every contact can be scored and routed (see <a href="#/project/lead-scoring" data-link>Lead Scoring and Routing</a>).',
+          'Stop new mess at the door: required fields, picklists instead of free text, and one owner for each property.',
+        ],
+        tradeoffs: [
+          'Strict rules over fuzzy matching. Fuzzy name matching catches more, but it also merges different people, and a wrong merge is much harder to undo than a missed one.',
+          'Near-misses go to a review list, not an automatic merge.',
+          'Rules anyone can read. A sales manager can see exactly why two records were merged.',
+        ],
+        stack: ['JavaScript', 'HubSpot data hygiene', 'Deduplication', 'Data enrichment'],
+        status: 'An example with made-up data, running live in your browser. Every number on this page is computed when it loads',
+      })
+    }
+
+    // ======================= 3. Pipeline health and forecast =======================
+    // Made-up quarter: open deals at the start, with the problems real pipelines have.
+    // Each deal's true chance of closing depends on those problems; the outcome
+    // is the answer key the forecasts are checked against.
+    const PIPE = {
+      n: 320,
+      reps: ['Ava', 'Ben', 'Cara', 'Dev', 'Eli', 'Fay'],
+      sloppy: { Dev: 2.2, Fay: 1.8 },
+      stages: [
+        { name: 'Discovery', share: .30, rate: .12 },
+        { name: 'Demo', share: .25, rate: .22 },
+        { name: 'Proposal', share: .25, rate: .38 },
+        { name: 'Negotiation', share: .20, rate: .62 },
+      ],
+      checks: [
+        { key: 'overdue', label: 'Close date already passed', hit: d => d.overdue, mult: .45 },
+        { key: 'stale', label: 'No activity in 30+ days', hit: d => d.idle >= 30, mult: .35 },
+        { key: 'stuck', label: 'Stuck in stage 45+ days', hit: d => d.inStage >= 45, mult: .6 },
+        { key: 'pushed', label: 'Close date pushed 3+ times', hit: d => d.pushes >= 3, mult: .55 },
+      ],
+      haircut: .4,
+    }
+
+    function pipeData(){
+      const r = mmmRng(31)
+      return Array.from({ length: PIPE.n }, (_, i) => {
+        const rep = PIPE.reps[i % PIPE.reps.length], s = PIPE.sloppy[rep] || 1
+        let u = r(), stage = PIPE.stages[0]
+        for (const st of PIPE.stages) { if (u < st.share) { stage = st; break } u -= st.share }
+        const d = { id: i, rep, stage: stage.name, rate: stage.rate,
+          amount: Math.round((12000 + 90000 * r() ** 2) / 500) * 500,
+          overdue: r() < .10 * s, idle: r() < .16 * s ? Math.round(30 + 60 * r()) : Math.round(25 * r()),
+          inStage: r() < .14 * s ? Math.round(45 + 60 * r()) : Math.round(40 * r()), pushes: r() < .1 * s ? 3 + Math.floor(r() * 2) : Math.floor(r() * 3) }
+        d.flags = PIPE.checks.filter(c => c.hit(d))
+        d.p = d.rate * d.flags.reduce((m, c) => m * c.mult, 1)
+        d.won = r() < d.p
+        return d
+      })
+    }
+
+    function pipeVisuals(){
+      const D = pipeData(), sum = opsSum
+      const actual = sum(D.filter(d => d.won).map(d => d.amount))
+      const fc = [
+        { label: 'Everything closing this quarter', note: 'the CRM total', v: sum(D.map(d => d.amount)) },
+        { label: 'Weighted by stage', note: 'amount × stage win rate', v: sum(D.map(d => d.amount * d.rate)) },
+        { label: 'Weighted, after hygiene', note: `flagged deals counted at ${PIPE.haircut * 100}%`, v: sum(D.map(d => d.amount * d.rate * (d.flags.length ? PIPE.haircut : 1))), hi: true },
+      ]
+      const fMax = Math.max(...fc.map(f => f.v), actual)
+      const fcRows = fc.map(f => {
+        const err = Math.round((f.v / actual - 1) * 100)
+        return `
+        <div class="lbl">${f.label}<small>${f.note}</small></div>
+        <div class="viz-cell" data-tip="${f.label}: ${opsK(f.v)}, ${Math.abs(err)}% ${err >= 0 ? 'above' : 'below'} what actually closed"><div class="viz-bar ${f.hi ? 'hi' : ''}" style="width:${(f.v / fMax * 70).toFixed(1)}%"></div><span class="viz-val">${opsK(f.v)} (${err >= 0 ? '+' : '−'}${Math.abs(err)}%)</span></div>`
+      }).join('') + `
+        <div class="lbl">What actually closed<small>the answer key</small></div>
+        <div class="viz-cell"><div class="viz-bar" style="width:${(actual / fMax * 70).toFixed(1)}%;background:var(--ink);opacity:.8"></div><span class="viz-val">${opsK(actual)}</span></div>`
+
+      const flagged = D.filter(d => d.flags.length), clean = D.filter(d => !d.flags.length)
+      const winRate = ds => ds.length ? ds.filter(d => d.won).length / ds.length : 0
+      const checkRows = PIPE.checks.map(c => {
+        const ds = D.filter(d => c.hit(d))
+        return `<tr><td>${c.label}</td><td class="n">${ds.length}</td><td class="n">${opsK(sum(ds.map(d => d.amount)))}</td><td class="n">${Math.round(winRate(ds) * 100)}%</td></tr>`
+      }).join('')
+
+      const repRows = PIPE.reps.map(rep => {
+        const ds = D.filter(d => d.rep === rep), fl = ds.filter(d => d.flags.length)
+        return { rep, n: ds.length, f: fl.length, amt: sum(fl.map(d => d.amount)) }
+      }).sort((a, b) => b.f - a.f).map(x => `<tr><td>${x.rep}</td><td class="n">${x.n}</td><td class="n ${x.f / x.n > .6 ? 'loss' : ''}">${x.f}</td><td class="n">${opsK(x.amt)}</td></tr>`).join('')
+
+      const stageRows = PIPE.stages.map(st => {
+        const ds = D.filter(d => d.stage === st.name)
+        return `<tr><td>${st.name}</td><td class="n">${ds.length}</td><td class="n">${opsK(sum(ds.map(d => d.amount)))}</td><td class="n">${Math.round(st.rate * 100)}%</td></tr>`
+      }).join('')
+
+      return `
+        <div class="viz-note">Made-up example: a sales team of ${PIPE.reps.length} reps starts the quarter with ${D.length} open deals worth ${opsK(sum(D.map(d => d.amount)))}, all marked to close this quarter. I gave every deal a hidden chance of closing, so at the end of the page I can show what really closed and which forecast came closest.</div>
+
+        <div class="viz-fig">
+          <h3>The idea in one sentence</h3>
+          <p class="viz-sub">Find the deals that aren't real anymore, count them for less, and forecast from what's left.</p>
+          <ol class="viz-flow">
+            <li><b>Pull</b>Every open deal: stage, amount, close date, last activity</li>
+            <li><b>Flag</b>Four simple checks for deals that have gone quiet</li>
+            <li><b>Weight</b>Amount × how often deals in that stage usually win</li>
+            <li><b>Adjust</b>Count flagged deals for less</li>
+            <li><b>Review</b>Bring each rep's flagged deals to the weekly meeting</li>
+          </ol>
+        </div>
+
+        <div class="viz-fig">
+          <h3>Step 1: the pipeline by stage</h3>
+          <p class="viz-sub">Win rates by stage come from past quarters.</p>
+          <div class="viz-table-wrap"><table class="viz-table">
+            <thead><tr><th>Stage</th><th class="n">Deals</th><th class="n">Amount</th><th class="n">Usual win rate</th></tr></thead>
+            <tbody>${stageRows}</tbody>
+          </table></div>
+        </div>
+
+        <div class="viz-fig">
+          <h3>Step 2: four checks for deals that have gone quiet</h3>
+          <p class="viz-sub">${flagged.length} of ${D.length} deals (${opsK(sum(flagged.map(d => d.amount)))}) fail at least one check. The last column is from the answer key: flagged deals really do close less often (${Math.round(winRate(flagged) * 100)}% vs ${Math.round(winRate(clean) * 100)}% for clean deals).</p>
+          <div class="viz-table-wrap"><table class="viz-table">
+            <thead><tr><th>Check</th><th class="n">Deals</th><th class="n">Amount</th><th class="n">Actually closed</th></tr></thead>
+            <tbody>${checkRows}</tbody>
+          </table></div>
+        </div>
+
+        <div class="viz-fig">
+          <h3>Steps 3–4: three forecasts vs what really closed</h3>
+          <p class="viz-sub">The percentage is how far each forecast was from the real result.</p>
+          <div class="viz-rows">${fcRows}</div>
+          <p class="viz-take">Adding up everything "closing this quarter" overshoots by a mile. Weighting by stage helps, but still counts dead deals as if they were alive. Counting flagged deals at ${PIPE.haircut * 100}% (about how they closed last quarter) lands closest. Keep the adjustment simple and check it against each quarter's result.</p>
+        </div>
+
+        <div class="viz-fig">
+          <h3>Step 5: what I'd bring to the weekly pipeline review</h3>
+          <p class="viz-sub">Flagged deals by rep, most first. Red means more than 60% of a rep's deals are flagged: that's a coaching conversation, not just a forecast problem.</p>
+          <div class="viz-table-wrap"><table class="viz-table">
+            <thead><tr><th>Rep</th><th class="n">Open deals</th><th class="n">Flagged</th><th class="n">Flagged amount</th></tr></thead>
+            <tbody>${repRows}</tbody>
+          </table></div>
+        </div>
+      `
+    }
+
+    function renderPipelineCase(){
+      document.getElementById('app').innerHTML = caseStudy({
+        title: 'Pipeline Health and Forecast',
+        subtitle: 'How much will we really close this quarter?',
+        visuals: pipeVisuals(),
+        problem: 'Pipelines fill up with deals that aren\'t real anymore: close dates that have passed, buyers who stopped answering, deals pushed again and again. Leadership adds it all up and gets a forecast that never comes true. At work I re-forecast the second half of the year, and actual results have tracked much closer to my revised numbers than to the original plan. This page shows the simple version of how I do it, on a made-up quarter with a known result.',
+        approachTitle: 'Doing this for real',
+        architecture: [
+          'Pull every open deal from the CRM with its stage, amount, close date, date it entered the stage, last activity date, and how many times the close date has moved.',
+          'Run four checks: close date passed, no activity in 30+ days, stuck in a stage 45+ days, close date pushed 3+ times.',
+          'Weight each deal by how often deals in its stage have won in past quarters.',
+          'Count flagged deals at a fraction of their weighted value, using how flagged deals actually closed last quarter.',
+          'Send each rep their flagged deals before the weekly review: fix the date, log the activity, or close it out. Clean data makes next quarter\'s forecast better on its own.',
+        ],
+        tradeoffs: [
+          'Four checks anyone can read, not a black-box deal score. A rep can fix a flag in a minute and see it go away.',
+          'One haircut for all flagged deals rather than a different one per check. It\'s easy to explain, and with only a few quarters of history, finer tuning would just fit noise.',
+          'The forecast is a range in real life. Here I show one number so the comparison is easy to see.',
+        ],
+        stack: ['JavaScript', 'Sales forecasting', 'CRM pipeline hygiene', 'RevOps reporting'],
+        status: 'An example with made-up data, running live in your browser. Every number on this page is computed when it loads',
       })
     }
 

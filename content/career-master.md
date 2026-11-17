@@ -200,6 +200,25 @@ Rules for editing:
 - Results on the example: the model explains 96% of week-to-week sales, finds that about half of sign-ups would happen with no ads, and recovers each channel's true effect within 12%. Its biggest miss is the channel it would move money into, so the page says to confirm that with a lift test first.
 - Runs live in the browser in plain JavaScript; every number is computed when the page loads. Case study: "Media Mix Model" under Projects on the portfolio. He built it to show MMM simply rather than with heavier tools like Google Meridian or Meta Robyn, which do the same thing with more statistics.
 
+### Lead Scoring and Routing — worked example on the portfolio site (2026)
+- Shows the lead scoring and routing he has built in HubSpot, on made-up data with a known answer. Question it answers: which leads should sales call first, and who should call them?
+- Made-up example: a B2B software company with 4,000 inbound leads a year, about 9% becoming deals. Every lead has a hidden chance of buying, so the score can be checked against the truth.
+- Method in five steps: collect fit signals (company size, industry, seniority, email domain) and behavior signals (demo request, pricing page, webinar, email opens); give each signal points equal to the percentage points it adds to the close rate, learned on half the leads; check on the other half; tier A (top 20%), B (next 30%), C (rest); route by tier and product (product leads to the reps who sell that product best, other hot leads to a round robin, C leads to an email nurture), the same routing rule he built at flyExclusive.
+- Results on the example: on leads the score never saw, the top 20% by score holds 51% of the deals, against 59% for a perfect score built from the answer key and 20% for random. A-tier leads close about 7x as often as C-tier. Visitors can tick signals and score their own lead.
+- Chose points over a machine-learning model because reps trust a score they can read.
+
+### CRM Cleanup and Enrichment — worked example on the portfolio site (2026)
+- Shows his CRM data hygiene method (the same kind of work as cleaning flyExclusive's 500K-contact list to about 85K and consolidating about 300 properties to 100) on a small made-up list with a known answer.
+- Made-up example: 707 contact records from a web form, a trade show list, and an old sales import, belonging to 377 real people at 100 companies.
+- Method: standardize (lowercase emails, digits-only phones, drop Inc./LLC, map nicknames to one name); match with three strict rules in order (same email; same phone and last name; same first name, last name, and company); merge each group with newest value winning and blanks filled; enrich industry and company size from the company (a lookup table stands in for the AI/Clay step on the page); tier A/B/C by size and industry.
+- Results: 707 records down to 378, finding 329 of 330 duplicates with zero wrong merges. Matching on phone alone would wrongly merge 14 groups of coworkers who share the front-desk number. The one person left split goes to a review list. Principle: a wrong merge is worse than a missed one.
+
+### Pipeline Health and Forecast — worked example on the portfolio site (2026)
+- Shows how he cleans a sales pipeline and forecasts from it, related to his H2 2026 re-forecast at flyExclusive, on a made-up quarter with a known result.
+- Made-up example: 6 reps, 320 open deals worth $13.8M marked to close this quarter.
+- Method: four hygiene checks (close date passed, no activity in 30+ days, stuck in stage 45+ days, close date pushed 3+ times); weight each deal by its stage's historical win rate; count flagged deals at 40% (about how flagged deals closed last quarter); bring each rep's flagged deals to the weekly pipeline review.
+- Results: half the deals fail at least one check, and flagged deals really closed less often (13% vs 29%). Adding up the whole pipeline overshoots by 379%, a plain stage-weighted forecast by 45%, and the hygiene-adjusted forecast lands within 2% of what closed.
+
 ### UTM Journey Tracker — live on the portfolio site (2026)
 - A UTM taxonomy written as code: controlled lists of sources and mediums, allowed source/medium pairs, a campaign naming pattern ({year}{quarter}_{objective}_{descriptor}), a campaign registry, and a creative list for utm_content.
 - A first-party tracker captures UTMs, ad click IDs, and referrer on landing and keeps the touch for the session. A server-side endpoint validates event names, filters bots, and dedupes on a client-generated event_id before writing to Postgres (Neon).

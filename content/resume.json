@@ -104,6 +104,27 @@
       ],
       "link": "https://cjneale.xyz/#/project/mmm"
     },
+    "lead-scoring-routing": {
+      "name": "Lead Scoring and Routing, Points-Based Score with Holdout Check (portfolio site)",
+      "bullets": [
+        "Built a points-based lead score and routing rules that run in the browser: each signal earns the percentage points it adds to the close rate; on 2,000 made-up leads it never saw, the top 20% by score holds 51% of deals (a perfect score: 59%), and A-tier leads close 7x as often as C-tier."
+      ],
+      "link": "https://cjneale.xyz/#/project/lead-scoring"
+    },
+    "crm-cleanup-enrichment": {
+      "name": "CRM Cleanup and Enrichment, Rule-Based Deduplication (portfolio site)",
+      "bullets": [
+        "Built a CRM cleanup that standardizes fields, merges duplicates with three strict rules, fills company industry and size, and tiers contacts; on 707 made-up records from three sources it finds 329 of 330 duplicates with zero wrong merges, where matching on phone alone would wrongly merge 14 groups of coworkers."
+      ],
+      "link": "https://cjneale.xyz/#/project/crm-cleanup"
+    },
+    "pipeline-forecast": {
+      "name": "Pipeline Health and Forecast, Hygiene-Adjusted Forecast (portfolio site)",
+      "bullets": [
+        "Built a pipeline hygiene report and forecast: four checks flag deals that have gone quiet, and counting them at 40% of their stage-weighted value lands within 2% of what a made-up quarter actually closed, against +45% for a plain stage-weighted forecast."
+      ],
+      "link": "https://cjneale.xyz/#/project/pipeline-forecast"
+    },
     "utm-journey-tracker": {
       "name": "UTM Journey Tracker, Live First-Party Tracking (portfolio site)",
       "bullets": [
