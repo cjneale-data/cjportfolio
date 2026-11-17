@@ -1,0 +1,183 @@
+{
+  "slug": "advisory-firm-salesforce-manager-d4b6",
+  "company": "Advisory Firm",
+  "role": "Salesforce Manager",
+  "jobUrl": "https://www.linkedin.com/posts/james-hickey-787261201_salesforce-hiring-share-7528201223481511936-c1Hh/",
+  "created": "2026-11-17",
+  "headline": "A one-person CRM team who already owns the system, writes the code with AI, catches its mistakes, and takes the fixes to the executives.",
+  "pitch": "I own the CRM at flyExclusive end to end: the data model, governance, routing, integrations, and the tools the sales team uses every day. I build those tools myself in Python and SQL with Claude Code, and every build starts from a written requirements doc and sign-off before I write anything. I'm also building the billing integration that connects our CRM to payments and the mobile app, and I take the system fixes I recommend to our Chief Commercial Officer every month. My CRM has been HubSpot Enterprise, not Salesforce, and I haven't written Apex yet. I've put that up front, along with how I'd close the gap, because I'd rather you hear it from me.",
+  "requirements": [
+    {
+      "need": "Own the whole system: one org shared by several operating companies, with no team behind you",
+      "evidence": "At flyExclusive I own HubSpot Enterprise architecture and governance: properties, required fields, ownership rules, lifecycle stages, deduplication workflows, and Master Data Management. I cut about 300 contact properties down to about 100 governed ones and onboarded 10 sales reps and 5 marketers onto it. I'm now leading the replacement of HubSpot with an internal tool we're building in-house. The platform would be new to me; owning a CRM by myself would not.",
+      "strength": "adjacent",
+      "proof": {
+        "label": "CRM Cleanup and Enrichment",
+        "href": "/#/project/crm-cleanup"
+      }
+    },
+    {
+      "need": "Use AI tools like Claude to write code, and catch their mistakes before production",
+      "evidence": "This is how I build every day. I replaced Tableau and Airtable at flyExclusive with tools I built using Claude Code, and shipped AI proposal and agreement tools that save reps 1 to 2 hours per lead. Every build starts with a written requirements doc and sign-off, and customer-facing builds go through an internal review. On this site, the AI chat has an automated test suite that checks it stays factual and refuses questions it can't answer.",
+      "strength": "direct",
+      "proof": {
+        "label": "Resume Chat (with its test suite)",
+        "href": "/#/project/resume-chat"
+      }
+    },
+    {
+      "need": "Write Apex and take over existing code",
+      "evidence": "I write Python and SQL daily, build REST API integrations, and have built small web apps with Python back ends and TypeScript front ends. I haven't written Apex. It's a Java-like language, and my plan is to read and document every existing class and trigger in the first month, using the same AI-assisted, test-before-deploy routine I use now.",
+      "strength": "building",
+      "proof": null
+    },
+    {
+      "need": "Sit with executives and recommend system-level fixes",
+      "evidence": "I report to flyExclusive's Chief Commercial Officer and present the most pressing build needs and priorities to them every month. The conversational reporting I built is used by the whole executive team. Since May 2026 I've also been interim manager of the roughly 20-rep retail sales team, about $10M a month in sales, so I see the business side of every system decision.",
+      "strength": "direct",
+      "proof": null
+    },
+    {
+      "need": "Understand billing, invoicing, and revenue recognition",
+      "evidence": "I have hands-on experience with Stripe Billing, and I'm building a billing integration into our CRM and mobile app plus a Plaid integration for bank-account payments. I also revised flyExclusive's second-half 2026 sales forecast, and actual results have tracked much closer to my numbers than to the original plan. Formal revenue recognition rules (ASC 606) would be new to me.",
+      "strength": "adjacent",
+      "proof": {
+        "label": "Pipeline Health and Forecast",
+        "href": "/#/project/pipeline-forecast"
+      }
+    },
+    {
+      "need": "Hands-on builder, not just a manager",
+      "evidence": "Everything on this site I built myself, and at work I build and run the data jobs, integrations, and sales tools rather than handing them off. I run biweekly office hours for the sales team on the CRM and the tools I own.",
+      "strength": "direct",
+      "proof": {
+        "label": "Projects",
+        "href": "/#/projects"
+      }
+    },
+    {
+      "need": "Certinia (project accounting) experience, nice to have",
+      "evidence": "I haven't used Certinia. My billing and forecasting work means I'd come in knowing what project accounting needs from the CRM: clean accounts, clean deal data, and one source of truth.",
+      "strength": "building",
+      "proof": null
+    }
+  ],
+  "featured": [
+    {
+      "title": "CRM Cleanup and Enrichment",
+      "href": "/#/project/crm-cleanup",
+      "blurb": "One clean record per person from three messy sources, using strict matching rules: 329 of 330 duplicates found and no wrong merges. Shared orgs live or die on this."
+    },
+    {
+      "title": "Pipeline Health and Forecast",
+      "href": "/#/project/pipeline-forecast",
+      "blurb": "Four checks find deals that have gone quiet; counting them for less gives a forecast within 2% of what really closed."
+    },
+    {
+      "title": "Resume Chat, with automated tests",
+      "href": "/#/project/resume-chat",
+      "blurb": "An AI feature built with AI tools, with a test suite that checks it stays factual. The same habit I'd bring to Apex."
+    }
+  ],
+  "experience": [
+    {
+      "org": "flyExclusive",
+      "role": "Senior Manager, Marketing Insights & CRM Analytics",
+      "dates": "Nov 2025 – Present",
+      "bullets": [
+        "Own the CRM (HubSpot Enterprise, every hub): architecture, governance, ownership rules, lifecycle stages, deduplication and MDM; cut ~300 contact properties to ~100 governed fields.",
+        "Build CRM tools and integrations with AI-assisted development (Claude Code), each starting from a written spec and sign-off; replaced Tableau and Airtable with in-house tools and now lead replacing HubSpot with an internal system.",
+        "Building a billing integration into the CRM and mobile app and a Plaid integration for bank-account payments; hands-on with Stripe Billing.",
+        "Present system priorities and fixes to the Chief Commercial Officer monthly; built conversational reporting used by the full executive team; interim manager of the ~20-rep, ~$10M/month retail sales team.",
+        "Shipped AI proposal and agreement tools that save reps 1–2 hours per lead; built lead routing and an LLM enrichment pipeline over ~500K CRM records."
+      ]
+    },
+    {
+      "org": "TRANZACT",
+      "role": "Sr. Data Analyst, CRM",
+      "dates": "May 2022 – Nov 2025",
+      "bullets": [
+        "Engineered CRM/ESP integrations (SQL, JSON REST APIs) syncing behavioral data into Iterable for 10+ lifecycle campaigns.",
+        "Built and ran daily ETL jobs on Databricks and delivered forecasting and attribution analysis to commercial and finance leadership."
+      ]
+    },
+    {
+      "org": "American Kennel Club",
+      "role": "Email Marketing Associate",
+      "dates": "Apr 2021 – May 2022",
+      "bullets": [
+        "Built Tableau-driven audience insights and automated customer journeys with dynamic, segment-driven email content."
+      ]
+    },
+    {
+      "org": "OnPoint",
+      "role": "Marketing Manager",
+      "dates": "Oct 2020 – Apr 2021",
+      "bullets": [
+        "Led lifecycle strategy and targeting across email and paid social, aligning C-suite stakeholders on data-driven execution."
+      ]
+    }
+  ],
+  "plan": [
+    {
+      "phase": "Days 1–30 · Learn the org before changing it",
+      "items": [
+        "Read and document every Apex class, trigger and flow, with test coverage for each, so nothing runs that nobody understands.",
+        "Map how each operating company uses the org: record types, sharing, who owns which data, where Sales Cloud hands off to Certinia.",
+        "Meet each executive and list their top three pain points with the system."
+      ]
+    },
+    {
+      "phase": "Days 31–60 · Fix what hurts most",
+      "items": [
+        "Ship the top fixes from that list, each with a written spec, tests, and a sandbox check before production.",
+        "Clean the shared data: duplicate accounts across companies, ownership rules, required fields.",
+        "Agree on one deploy routine (sandbox, review, release notes) so AI-written code is always tested before it ships."
+      ]
+    },
+    {
+      "phase": "Days 61–90 · Ready for the company to double",
+      "items": [
+        "A roadmap for adding new operating companies to the org without a rebuild.",
+        "Billing and invoicing data checked end to end from opportunity to Certinia.",
+        "One executive dashboard per company, plus a monthly system review with leadership."
+      ]
+    }
+  ],
+  "resume": {
+    "title": "CRM Systems Owner · AI-Assisted Development",
+    "summary": "CRM owner who runs the whole system: data model, governance, integrations and the tools on top. At flyExclusive, owns HubSpot Enterprise end to end, builds CRM tools and a billing integration with Claude Code, each starting from a written spec, and takes system fixes to the Chief Commercial Officer monthly. Python and SQL daily; M.S. in Data Science; new to Salesforce and Apex.",
+    "skillGroups": [
+      {
+        "label": "CRM & Revenue Systems",
+        "items": "HubSpot Enterprise (all hubs), CRM governance, Master Data Management, deduplication, lead routing, Stripe Billing, billing integrations, pipeline forecasting, user onboarding and training"
+      },
+      {
+        "label": "Development & AI",
+        "items": "AI-assisted development (Claude Code with MCP), Python, SQL, REST APIs, Azure, Databricks, Postgres, automated testing of AI output"
+      }
+    ],
+    "projectsTitle": "Featured Projects",
+    "projects": [
+      "crm-cleanup-enrichment",
+      "pipeline-forecast"
+    ]
+  },
+  "skills": [
+    "CRM ownership",
+    "AI-assisted development",
+    "Claude Code + MCP",
+    "Code review & testing",
+    "Executive stakeholders",
+    "HubSpot Enterprise",
+    "CRM governance & MDM",
+    "Deduplication",
+    "Stripe Billing",
+    "Billing integrations",
+    "Pipeline forecasting",
+    "Python",
+    "SQL",
+    "REST APIs",
+    "User training"
+  ]
+}
