@@ -1,0 +1,179 @@
+{
+  "slug": "hometap-digital-analytics-engineer-f122",
+  "company": "Hometap",
+  "role": "Digital Analytics Engineer",
+  "jobUrl": "https://job-boards.greenhouse.io/hometap/jobs/5266430007",
+  "created": "2026-11-17",
+  "headline": "A tracking plan written as code, checked on every event, with bad data flagged by rule instead of quietly breaking the dashboards.",
+  "pitch": "Most of this role is something I've already built and run live on my own site: a UTM and event taxonomy written as code, with controlled lists of allowed values, a server-side endpoint that checks event names and dedupes on an event ID before anything is stored, and a report that counts every violation by rule. At flyExclusive I implemented the website's tracking in Google Tag Manager plus the Meta Pixel and Conversions API, so I've had to decide what gets captured in the browser and what gets sent from the server. I write SQL every day against Azure, Databricks and Postgres, and I write a requirements doc and get sign-off on what each field means before anything is built. I haven't used Segment itself; I'd learn Protocols quickly because I've built the same checks by hand.",
+  "requirements": [
+    {
+      "need": "Own the event taxonomy and tracking plan: object-action naming, controlled vocabularies, property typing",
+      "evidence": "My UTM Journey Tracker is a taxonomy written as code: controlled lists of sources and mediums, the allowed pairs between them, a campaign naming pattern, a campaign registry, and a creative list. Every landing is checked against it, and one channel grouping is shared by every report. At flyExclusive I consolidated about 300 CRM contact properties into about 100 governed ones, which is the same work on a different kind of data: one name, one meaning, one owner.",
+      "strength": "direct",
+      "proof": {
+        "label": "UTM Journey Tracker",
+        "href": "/#/project/utm-journeys"
+      }
+    },
+    {
+      "need": "Enforce standards: schema validation, violation handling, gating",
+      "evidence": "The tracker's server-side endpoint validates event names, filters bots, and dedupes on a client-generated event ID before writing to Postgres. Bad tags aren't dropped; they're flagged and counted by rule in a public tag-quality report, so you can see which rule broke and how often. I haven't used Segment Protocols, but it's the same idea packaged as a product.",
+      "strength": "adjacent",
+      "proof": {
+        "label": "Live tag-quality report",
+        "href": "/#/project/utm-journeys"
+      }
+    },
+    {
+      "need": "Advise on server-side vs client-side capture",
+      "evidence": "At flyExclusive I implemented the Meta Pixel and the Meta Conversions API so conversions are captured both in the browser and from the server, set up Google Ads conversion tracking, and set up offline conversion uploads that send CRM outcomes back to the ad platforms. The site tracker honors Global Privacy Control and Do Not Track and stores no cookies or IP addresses.",
+      "strength": "direct",
+      "proof": null
+    },
+    {
+      "need": "Experience with Segment or a similar CDP; Amplitude, Mixpanel, PostHog or GA4 a plus",
+      "evidence": "I've used a CDP, run HubSpot Enterprise (every hub) as the system of record, and work with GA4 and Google Tag Manager. I haven't used Segment, Amplitude, Mixpanel or PostHog specifically.",
+      "strength": "adjacent",
+      "proof": null
+    },
+    {
+      "need": "SQL proficiency in a cloud data warehouse",
+      "evidence": "SQL daily for years, including window functions: Azure at flyExclusive, Databricks at TRANZACT, plus BigQuery and Postgres (Neon). I build and run the ETL and daily data jobs myself.",
+      "strength": "direct",
+      "proof": null
+    },
+    {
+      "need": "Working knowledge of JSON Schema and JavaScript; Git and CI/CD, treating tracking like code",
+      "evidence": "The tracker and its server endpoint are written in JavaScript on Vercel serverless functions, and I've built React and TypeScript front ends on projects. I've built JSON REST API integrations (CRM to Iterable at TRANZACT). The site's AI chat ships with an automated test suite that checks its answers. I haven't written JSON Schema files or wired tracking checks into CI yet; that's the first thing I'd learn here.",
+      "strength": "adjacent",
+      "proof": {
+        "label": "Resume Chat (with its test suite)",
+        "href": "/#/project/resume-chat"
+      }
+    },
+    {
+      "need": "Explain tracking standards to marketing, product and engineering, and get them to agree",
+      "evidence": "I run biweekly office hours for the sales team on the CRM and tools I own, onboarded 10 reps and 5 marketers to our data standards, write a requirements doc and get sign-off before every build, and won the argument at flyExclusive to cut our email list to engaged contacts, which doubled open rates.",
+      "strength": "direct",
+      "proof": null
+    }
+  ],
+  "featured": [
+    {
+      "title": "UTM Journey Tracker, live",
+      "href": "/#/project/utm-journeys",
+      "blurb": "A tracking plan written as code: controlled vocabularies, a server endpoint that validates and dedupes events, and a report that counts bad tags by rule."
+    },
+    {
+      "title": "CRM Cleanup and Enrichment",
+      "href": "/#/project/crm-cleanup",
+      "blurb": "Consolidating messy duplicates into one clean record with strict rules: 329 of 330 duplicates found, zero wrong merges. The same instinct applied to events."
+    },
+    {
+      "title": "From Attribution to Ad Spend",
+      "href": "/#/project/attribution",
+      "blurb": "What clean event data is for: one conversion definition, counted once, so channel decisions hold up."
+    }
+  ],
+  "experience": [
+    {
+      "org": "flyExclusive",
+      "role": "Senior Manager, Marketing Insights & CRM Analytics",
+      "dates": "Nov 2025 – Present",
+      "bullets": [
+        "Implemented website tracking in Google Tag Manager, the Meta Pixel and Conversions API (browser and server-side), and Google Ads conversion tracking on a newly migrated custom site.",
+        "Set up offline conversion uploads sending CRM outcomes back to ad platforms, so campaigns optimize on qualified leads and sales rather than form fills.",
+        "Governed the HubSpot Enterprise data model: consolidated ~300 contact properties into ~100 governed fields, with required fields, ownership rules, deduplication and MDM.",
+        "Build and run ETL and daily data jobs on Azure in SQL and Python; built conversational reporting used by the full executive team.",
+        "Manage cookie consent and privacy updates; cleaned a ~500K-contact list to ~85K that could be emailed compliantly."
+      ]
+    },
+    {
+      "org": "TRANZACT",
+      "role": "Sr. Data Analyst, CRM",
+      "dates": "May 2022 – Nov 2025",
+      "bullets": [
+        "Engineered CRM/ESP integrations (SQL, JSON REST APIs) syncing behavioral data into Iterable for 10+ lifecycle campaigns.",
+        "Built and ran daily ETL jobs on Databricks; ran multi-touch attribution and an A/B testing program (50% win rate, 30% CTR lift)."
+      ]
+    },
+    {
+      "org": "American Kennel Club",
+      "role": "Email Marketing Associate",
+      "dates": "Apr 2021 – May 2022",
+      "bullets": [
+        "Built Tableau-driven audience insights and automated customer journeys with dynamic, segment-driven email content."
+      ]
+    },
+    {
+      "org": "OnPoint",
+      "role": "Marketing Manager",
+      "dates": "Oct 2020 – Apr 2021",
+      "bullets": [
+        "Led lifecycle strategy and targeting across email and paid social, aligning C-suite stakeholders on data-driven execution."
+      ]
+    }
+  ],
+  "plan": [
+    {
+      "phase": "Days 1–30 · Audit the ~200 events",
+      "items": [
+        "Export the Segment inventory and group events by object and action; list duplicates, naming drift and properties whose types change.",
+        "Map which dashboards and tools depend on which events, so nothing breaks when names change.",
+        "Agree the object-action naming convention with marketing, product and engineering in one short written doc."
+      ]
+    },
+    {
+      "phase": "Days 31–60 · One tracking plan, enforced",
+      "items": [
+        "Publish the tracking plan, sized so people can actually find things, with an owner and status for every event.",
+        "Turn on Segment Protocols for the plan, starting in flag-only mode, then block once violations are low.",
+        "Decide server-side vs client-side per event with engineering, starting with conversions."
+      ]
+    },
+    {
+      "phase": "Days 61–90 · Keep it clean without manual sweeps",
+      "items": [
+        "Automated checks for schema conformance, event volume and property completeness, with alerts before metrics drift.",
+        "A simple propose / approve / deprecate process for new events.",
+        "Retire the duplicates and deprecated events left over from the audit."
+      ]
+    }
+  ],
+  "resume": {
+    "title": "Digital Analytics & Tracking Governance",
+    "summary": "Analytics practitioner who builds and governs tracking: event and UTM taxonomies written as code, server-side validation and deduplication, and reports that flag bad data by rule. At flyExclusive, implemented Google Tag Manager, Meta Pixel and Conversions API and offline conversions, and governed the CRM data model from ~300 properties to ~100. SQL and Python daily; M.S. in Data Science.",
+    "skillGroups": [
+      {
+        "label": "Tracking & Governance",
+        "items": "Event and UTM taxonomy, tracking plans, controlled vocabularies, server-side event validation and deduplication, Google Tag Manager, Meta Pixel and Conversions API, Google Ads conversions, GA4, consent and Global Privacy Control"
+      },
+      {
+        "label": "Data & Engineering",
+        "items": "SQL (window functions), Python, JavaScript (Node, Vercel serverless), Postgres, Azure, Databricks, BigQuery, REST APIs (JSON), ETL and daily jobs, HubSpot Enterprise, CDP, automated testing"
+      }
+    ],
+    "projectsTitle": "Featured Projects",
+    "projects": [
+      "utm-journey-tracker",
+      "crm-cleanup-enrichment"
+    ]
+  },
+  "skills": [
+    "Event taxonomy",
+    "Tracking plans",
+    "Schema validation",
+    "Server-side tracking",
+    "Google Tag Manager",
+    "Meta Conversions API",
+    "GA4",
+    "SQL",
+    "JavaScript",
+    "Postgres",
+    "Python",
+    "Data governance",
+    "Stakeholder alignment",
+    "Documentation"
+  ]
+}

@@ -1,0 +1,185 @@
+{
+  "slug": "avomind-revenue-operations-manager-1925",
+  "company": "Avomind",
+  "role": "Revenue Operations Manager",
+  "jobUrl": "https://apply.workable.com/j/8DEA63ACBA",
+  "created": "2026-11-17",
+  "headline": "One owner for HubSpot, the growth dashboards, and the win/loss story the leadership team reads every quarter.",
+  "pitch": "I own HubSpot Enterprise at flyExclusive end to end: governance, deduplication, routing, workflows and integrations, and I build the dashboards leadership uses to see marketing's contribution through the funnel. Since May 2026 I've also run the ~20-rep retail sales team as interim manager, about $10M a month in sales, so I measure demand generation from both sides. I built an LLM enrichment pipeline over about 500,000 CRM records that feeds lead scoring and personalized outreach (150% better response rate), and I'm building a billing integration that ties the CRM to payments. I bring the system fixes I recommend to our Chief Commercial Officer every month.",
+  "requirements": [
+    {
+      "need": "Own HubSpot and the revenue tech stack: clean data, fields, workflows, automations, integrations",
+      "evidence": "I led flyExclusive's HubSpot Enterprise transformation: governance (properties, required fields, ownership rules, lifecycle stages), deduplication workflows and Master Data Management. I cut about 300 contact properties to about 100 governed ones, built lead routing, and onboarded 10 reps and 5 marketers. I've used every hub in the Enterprise package.",
+      "strength": "direct",
+      "proof": {
+        "label": "CRM Cleanup and Enrichment",
+        "href": "/#/project/crm-cleanup"
+      }
+    },
+    {
+      "need": "Dashboards for growth objectives; quarterly win/loss analysis with recommendations",
+      "evidence": "I redesigned flyExclusive's retail performance dashboards so leadership can see marketing's contribution through the funnel, and built conversational reporting used by the whole executive team and sales team. At the start of H2 2026 I revised the company's sales forecast, and actual results have tracked much closer to my numbers than to the original plan. I also analyze the discounts and concessions reps give, to inform approval decisions.",
+      "strength": "direct",
+      "proof": {
+        "label": "Pipeline Health and Forecast",
+        "href": "/#/project/pipeline-forecast"
+      }
+    },
+    {
+      "need": "Brief leadership on demand generation, including outbound campaigns",
+      "evidence": "I present the most pressing build needs and priorities to our Chief Commercial Officer monthly. My LLM pipeline writes personalized subject lines and openers for outbound, and personalized emails got a 150% better response rate than generic ones. At TRANZACT I ran multi-touch attribution and an A/B testing program with a 50% test win rate and a 30% CTR lift.",
+      "strength": "direct",
+      "proof": {
+        "label": "From Attribution to Ad Spend",
+        "href": "/#/project/attribution"
+      }
+    },
+    {
+      "need": "Data enrichment tools, AI tools in the revenue stack",
+      "evidence": "I engineered an autonomous enrichment pipeline that connects LLM APIs directly to the CRM database and has enriched about 500,000 records; it also powers a lead-scoring model. I replaced Tableau and Airtable with tools I built through AI-assisted coding, and shipped AI proposal and agreement tools that save reps 1–2 hours per lead.",
+      "strength": "direct",
+      "proof": {
+        "label": "Lead Scoring and Routing",
+        "href": "/#/project/lead-scoring"
+      }
+    },
+    {
+      "need": "Work with Finance, including invoicing and revenue processes",
+      "evidence": "I'm building a billing integration into our CRM and mobile app and a Plaid integration for bank-account payments, and I have hands-on experience with Stripe Billing. My H2 2026 re-forecast fed the company's financial plan.",
+      "strength": "adjacent",
+      "proof": null
+    },
+    {
+      "need": "Audit and redesign revenue processes; align Sales, Marketing and Finance",
+      "evidence": "I write a requirements doc and get sign-off before every build, track work in Microsoft Planner with reviewers and deadlines, and run biweekly office hours for the sales team. I made the case to trim our email list to engaged contacts against sales leadership's instinct, and open rates doubled.",
+      "strength": "direct",
+      "proof": null
+    },
+    {
+      "need": "5+ years in RevOps or Sales Ops; enterprise and project-based sales motions; tech-enabled sales orgs",
+      "evidence": "About six years across marketing, CRM and data operations (TRANZACT ~3.5 years, flyExclusive since Nov 2025), plus six months running a sales team. Both companies sell to individuals, so complex enterprise sales cycles and outsourcing-services buyers would be new to me.",
+      "strength": "adjacent",
+      "proof": {
+        "label": "Full resume",
+        "href": "/#/resume"
+      }
+    }
+  ],
+  "featured": [
+    {
+      "title": "Pipeline Health and Forecast",
+      "href": "/#/project/pipeline-forecast",
+      "blurb": "Four hygiene checks find deals that have gone quiet; counting them for less gives a forecast within 2% of what really closed."
+    },
+    {
+      "title": "Lead Scoring and Routing",
+      "href": "/#/project/lead-scoring",
+      "blurb": "A points-based score reps can read, checked on leads it never saw, plus the routing rule I built in HubSpot."
+    },
+    {
+      "title": "CRM Cleanup and Enrichment",
+      "href": "/#/project/crm-cleanup",
+      "blurb": "Three messy sources into one clean record per person: 329 of 330 duplicates found, zero wrong merges."
+    }
+  ],
+  "experience": [
+    {
+      "org": "flyExclusive",
+      "role": "Senior Manager, Marketing Insights & CRM Analytics",
+      "dates": "Nov 2025 – Present",
+      "bullets": [
+        "Own HubSpot Enterprise (every hub): governance, ownership rules, lifecycle stages, deduplication and MDM; consolidated ~300 contact properties into ~100 governed fields and built product-based lead routing.",
+        "Interim manager of the ~20-rep retail sales team (~$10M/month) since May 2026; revised the H2 2026 sales forecast, which has tracked far closer to actuals than the original plan.",
+        "Engineered an LLM enrichment pipeline over ~500K CRM records powering lead scoring and personalized outbound (150% better response rate).",
+        "Redesigned performance dashboards and built conversational reporting used by the full executive team; present system priorities to the CCO monthly.",
+        "Building a CRM and mobile app billing integration (Stripe Billing, Plaid); shipped AI proposal tools saving reps 1–2 hours per lead."
+      ]
+    },
+    {
+      "org": "TRANZACT",
+      "role": "Sr. Data Analyst, CRM",
+      "dates": "May 2022 – Nov 2025",
+      "bullets": [
+        "Partnered with commercial and finance leadership on sales performance, multi-touch attribution and forecasting, turning results into investment recommendations.",
+        "Ran a structured A/B testing program (50% win rate, 30% CTR lift) and engineered CRM/ESP integrations (SQL, REST APIs) for 10+ lifecycle campaigns."
+      ]
+    },
+    {
+      "org": "American Kennel Club",
+      "role": "Email Marketing Associate",
+      "dates": "Apr 2021 – May 2022",
+      "bullets": [
+        "Built Tableau-driven audience insights and automated customer journeys with dynamic, segment-driven email content."
+      ]
+    },
+    {
+      "org": "OnPoint",
+      "role": "Marketing Manager",
+      "dates": "Oct 2020 – Apr 2021",
+      "bullets": [
+        "Led lifecycle strategy and targeting across email and paid social, aligning C-suite stakeholders on data-driven execution."
+      ]
+    }
+  ],
+  "plan": [
+    {
+      "phase": "Days 1–30 · Learn the business and the data",
+      "items": [
+        "Meet the Chief of Staff, the Group CEO and each regional executive; write down the three numbers each one wants to see.",
+        "Audit HubSpot: duplicates, ownership gaps, lifecycle stages, and which fields reports actually depend on.",
+        "Map the outbound stack and how a prospect becomes a deal and then an invoice."
+      ]
+    },
+    {
+      "phase": "Days 31–60 · One view of growth",
+      "items": [
+        "Ship a growth dashboard per region from one set of definitions.",
+        "First demand-generation briefing: which outbound campaigns create pipeline, by region and segment.",
+        "Fix the top data problems from the audit with required fields, workflows and dedupe rules."
+      ]
+    },
+    {
+      "phase": "Days 61–90 · Decisions, not just reports",
+      "items": [
+        "First quarterly win/loss analysis with clear recommendations.",
+        "Close the CRM-to-Finance gap for invoicing and revenue reporting.",
+        "Pilot one AI enrichment or automation that saves reps measurable time."
+      ]
+    }
+  ],
+  "resume": {
+    "title": "Revenue Operations · HubSpot & GTM Analytics",
+    "summary": "Revenue operations leader who owns the CRM and the numbers on top of it. At flyExclusive, runs HubSpot Enterprise governance, routing and integrations, built an LLM enrichment pipeline over ~500K records, and has run the ~20-rep, ~$10M/month retail sales team since May 2026. Builds dashboards, forecasts and win/loss reporting in SQL and Python; M.S. in Data Science.",
+    "skillGroups": [
+      {
+        "label": "Revenue Operations",
+        "items": "HubSpot Enterprise (all hubs), CRM governance, deduplication, MDM, lead scoring and routing, workflows and automations, pipeline forecasting, win/loss and funnel reporting, attribution, A/B testing, Stripe Billing"
+      },
+      {
+        "label": "Data & AI",
+        "items": "SQL, Python, LLM enrichment pipelines, AI-assisted development (Claude Code), Azure, Databricks, REST APIs, Tableau, Power BI, Iterable"
+      }
+    ],
+    "projectsTitle": "Featured Projects",
+    "projects": [
+      "pipeline-forecast",
+      "lead-scoring-routing"
+    ]
+  },
+  "skills": [
+    "HubSpot Enterprise",
+    "Revenue operations",
+    "Growth dashboards",
+    "Win/loss analysis",
+    "Demand gen reporting",
+    "Data enrichment",
+    "Lead scoring & routing",
+    "Pipeline forecasting",
+    "CRM governance",
+    "Workflows & automation",
+    "Billing integrations",
+    "SQL",
+    "Python",
+    "Executive communication"
+  ]
+}
