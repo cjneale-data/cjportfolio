@@ -1,0 +1,200 @@
+{
+  "slug": "siemens-senior-manager-marketing-analytics-ai-b8ae",
+  "company": "Siemens",
+  "role": "Senior Manager, Marketing Analytics & AI",
+  "jobUrl": "https://jobs.siemens.com/en_US/externaljobs/JobDetail/529866",
+  "created": "2026-11-21",
+  "headline": "Attribution that shows marketing's real share of pipeline and bookings, and AI workflows the global marketing team actually uses.",
+  "pitch": "I'm a hands-on marketing analytics lead who builds the attribution, the reporting and the AI tools, then teaches the team to use them. At flyExclusive I report to the Chief Commercial Officer, built the attribution frameworks and leadership dashboards that connect marketing to acquisition and revenue, and own the KPI definitions underneath them: about 300 CRM fields consolidated to 100 governed ones. I've also shipped AI into daily work: an LLM pipeline over about 500,000 CRM records that drives lead scoring, AI proposal tools that save reps 1 to 2 hours per lead, and an ask-a-question reporting tool the whole executive team uses. Adoption comes from enablement: I onboarded 10 sales reps and 5 marketers and run biweekly office hours. I live in Raleigh and hold an M.S. in Data Science.",
+  "requirements": [
+    {
+      "need": "In-depth experience with marketing reporting, funnel analysis, attribution, and performance insights",
+      "evidence": "At TRANZACT I ran multi-touch attribution and turned campaign performance into recommendations that guided digital investment. At flyExclusive I built new attribution frameworks connecting marketing activity to acquisition, retention and high-value segments, and redesigned the retail performance dashboards so leadership can see marketing's contribution through the funnel. My Attribution to Ad Spend case study shows how I move a team beyond a single first-touch or last-touch view: models side by side, then calibrated with lift tests.",
+      "strength": "direct",
+      "proof": {
+        "label": "From Attribution to Ad Spend",
+        "href": "/#/project/attribution"
+      }
+    },
+    {
+      "need": "Become the in-house expert on Marketing's engagement, funnel and attribution models and show marketing-impacted pipeline and bookings",
+      "evidence": "I connect marketing touches to CRM outcomes for a living: offline conversion uploads send qualified leads and closed sales back to the ad platforms, and my dashboards report marketing's contribution in pipeline and revenue terms, not clicks. I also manage the outside agency that runs all of flyExclusive's digital ad buying, so owning an external partner's work and holding it to our numbers is familiar.",
+      "strength": "direct",
+      "proof": null
+    },
+    {
+      "need": "Hands-on experience building AI workflows, agents, skills, or comparable automations",
+      "evidence": "I built an autonomous LLM enrichment pipeline wired into the CRM that enriched about 500,000 records, writes personalized subject lines and openers (150% better response rate) and powers lead scoring. I built AI proposal and agreement tools that save reps 1 to 2 hours per lead, and a conversational reporting tool used by the executive team and the sales team. I work daily in Claude Code with MCP servers and reusable skills, and replaced Tableau and Airtable with tools I built that way.",
+      "strength": "direct",
+      "proof": {
+        "label": "Resume Chat (grounded AI)",
+        "href": "/#/project/resume-chat"
+      }
+    },
+    {
+      "need": "Maintain standardized reporting KPIs, metric definitions, data lineage and documentation so the team can work independently",
+      "evidence": "I own the commercial data definitions at flyExclusive: about 300 contact properties consolidated to 100 governed sources of truth, deduplication and Master Data Management, and ETL and daily jobs I run on Azure. Every build starts with a written requirements document and sign-off. My UTM Journey Tracker shows the approach in code: one taxonomy, every record checked against it, and one channel grouping every view reads from.",
+      "strength": "direct",
+      "proof": {
+        "label": "UTM Journey Tracker",
+        "href": "/#/project/utm-journeys"
+      }
+    },
+    {
+      "need": "Automated monitoring that flags performance anomalies and data quality risks and alerts the right owner",
+      "evidence": "My tracker counts bad tags by rule instead of dropping them, and my pipeline case study flags deals that fail hygiene checks and routes them to the owning rep's review. At flyExclusive I monitor the data flows between the website, CRM, warehouse and ad platforms that I built, including server-side Meta Conversions API and Google Ads conversion tracking.",
+      "strength": "direct",
+      "proof": {
+        "label": "Pipeline Health and Forecast",
+        "href": "/#/project/pipeline-forecast"
+      }
+    },
+    {
+      "need": "Strong communication and enablement skills, including helping nontechnical teams adopt new tools",
+      "evidence": "I onboarded 10 new sales reps and 5 marketers to HubSpot and run biweekly office hours for the sales team: a planned lesson, then open Q&A. That is how the AI tools got adopted. I present priorities to the Chief Commercial Officer monthly, and I won the case for emailing only engaged, opted-in contacts when sales leadership wanted the biggest list; open rates doubled.",
+      "strength": "direct",
+      "proof": null
+    },
+    {
+      "need": "Translate complex data into clear visualizations and ROI-focused recommendations for senior leaders",
+      "evidence": "At TRANZACT I turned measurement and forecasting work into executive recommendations on acquisition and pipeline growth. At flyExclusive I re-forecast H2 2026 sales in the financial plan, and actuals have tracked much closer to my revision than to the original plan. My Media Mix Model case study ends in a budget recommendation, with the one result to confirm by lift test called out.",
+      "strength": "direct",
+      "proof": {
+        "label": "Media Mix Model",
+        "href": "/#/project/mmm"
+      }
+    },
+    {
+      "need": "8+ years in marketing analytics, GTM analytics or marketing operations, preferably B2B SaaS",
+      "evidence": "About six years across lifecycle marketing, CRM analytics and marketing insights leadership, with an M.S. in Data Science. My employers sold to individuals and high-value clients rather than B2B SaaS, so I'd spend my first weeks learning Siemens' demand frameworks and buying committees.",
+      "strength": "adjacent",
+      "proof": null
+    },
+    {
+      "need": "SQL; Marketo, Salesforce, Google or Adobe Analytics; third-party attribution tools such as CaliberMind",
+      "evidence": "SQL daily for years, plus Python. I've worked in Marketo and GA4, and HubSpot Enterprise across every hub. I haven't used Salesforce or CaliberMind; I'd learn CaliberMind's model from the vendor team first, since its logic is the same multi-touch attribution I've built myself.",
+      "strength": "adjacent",
+      "proof": null
+    }
+  ],
+  "featured": [
+    {
+      "title": "From Attribution to Ad Spend",
+      "blurb": "Moving beyond first-touch: four attribution models compared side by side, calibrated with lift tests, then budget moved in capped steps. Includes an interactive model.",
+      "href": "/#/project/attribution"
+    },
+    {
+      "title": "UTM Journey Tracker — live",
+      "blurb": "Metric definitions and data quality enforced in code: one taxonomy, every record checked against it, failures counted by rule, one grouping every view reads from.",
+      "href": "/#/project/utm-journeys"
+    },
+    {
+      "title": "Resume Chat",
+      "blurb": "A grounded AI assistant with retrieval and an eval harness that checks answers stay factual, the same guardrail thinking I'd bring to marketing AI workflows.",
+      "href": "/#/project/resume-chat"
+    }
+  ],
+  "experience": [
+    {
+      "org": "flyExclusive",
+      "role": "Senior Manager, Marketing Insights & CRM Analytics",
+      "dates": "Nov 2025 – Present",
+      "bullets": [
+        "Built attribution frameworks and redesigned leadership dashboards showing marketing's contribution to acquisition, retention and revenue; report to the Chief Commercial Officer.",
+        "Built an LLM enrichment pipeline over ~500K CRM records that powers lead scoring and personalized outreach (150% better response rate).",
+        "Shipped AI proposal tools (1–2 hours saved per lead) and conversational reporting used by the full executive and sales teams.",
+        "Own KPI definitions and data quality: consolidated ~300 CRM properties to 100 governed fields with deduplication and MDM; run ETL on Azure.",
+        "Drove adoption: onboarded 10 reps and 5 marketers and run biweekly office hours; manage the outside agency running all digital ad buying."
+      ]
+    },
+    {
+      "org": "TRANZACT",
+      "role": "Sr. Data Analyst, CRM",
+      "dates": "May 2022 – Nov 2025",
+      "bullets": [
+        "Ran multi-touch attribution and turned campaign performance into recommendations that guided cross-functional digital investment.",
+        "Built measurement frameworks and forecasting models for paid media with commercial and finance leadership.",
+        "Ran a structured A/B testing program: 50% test win rate, 30% CTR improvement."
+      ]
+    },
+    {
+      "org": "American Kennel Club",
+      "role": "Email Marketing Associate",
+      "dates": "Apr 2021 – May 2022",
+      "bullets": [
+        "Built Tableau-driven audience insights and automated customer journeys with dynamic, segment-driven content."
+      ]
+    },
+    {
+      "org": "OnPoint",
+      "role": "Marketing Manager",
+      "dates": "Oct 2020 – Apr 2021",
+      "bullets": [
+        "Led lifecycle strategy and targeting across email and paid social, aligning C-suite stakeholders on data-driven execution."
+      ]
+    }
+  ],
+  "plan": [
+    {
+      "phase": "Days 1–30 · Learn the models and the people",
+      "items": [
+        "Meet the attribution vendor and learn the engagement, funnel and attribution models in depth: inputs, weights, known gaps.",
+        "Inventory the global KPI reports and definitions with Marketing Ops, Sales Ops and Data Engineering; note where numbers disagree.",
+        "Sit with regional marketers to see how campaigns are planned, run and reported today, and where time goes."
+      ]
+    },
+    {
+      "phase": "Days 31–60 · Beyond first touch",
+      "items": [
+        "Publish a first view of marketing-impacted pipeline and bookings next to the current first-touch view, with plain definitions.",
+        "Ship one AI workflow for a step that eats the most team time (campaign QA or results reporting) and measure time saved.",
+        "Extend the automated monitoring so data-quality and performance anomalies alert the right owner."
+      ]
+    },
+    {
+      "phase": "Days 61–90 · Make it self-serve",
+      "items": [
+        "Run the first enablement sessions on reading attribution and using the AI workflows, and set a regular office-hours cadence.",
+        "Document metric definitions, lineage and how-to guides so the team can answer its own questions.",
+        "Bring ROI-focused recommendations from the attribution model into the leadership reporting cadence."
+      ]
+    }
+  ],
+  "resume": {
+    "title": "Marketing Analytics, Attribution & AI",
+    "summary": "Marketing analytics lead with 6 years in attribution, funnel reporting and marketing data, who also builds AI workflows and gets teams to use them. At flyExclusive, built attribution frameworks and leadership dashboards, an LLM lead-scoring pipeline over ~500K records, and AI tools used by the executive and sales teams, with biweekly office hours driving adoption. SQL and Python daily; M.S. in Data Science.",
+    "skillGroups": [
+      {
+        "label": "Marketing Analytics",
+        "items": "Multi-touch attribution, funnel analysis, marketing-impacted pipeline, KPI definitions and documentation, performance and anomaly monitoring, media mix modeling, A/B testing, forecasting, executive dashboards, GA4, Google Tag Manager, Marketo, HubSpot Enterprise"
+      },
+      {
+        "label": "AI & Data",
+        "items": "AI workflows and agents, LLM pipelines, RAG, Claude Code, team enablement, SQL, Python (pandas, scikit-learn), Tableau, Power BI, Azure, Databricks, Postgres"
+      }
+    ],
+    "projectsTitle": "Featured Projects",
+    "projects": [
+      "attribution-to-ad-spend",
+      "resume-chat"
+    ]
+  },
+  "skills": [
+    "Multi-touch attribution",
+    "Funnel analysis",
+    "Marketing reporting & KPIs",
+    "AI workflows & agents",
+    "Team enablement",
+    "LLM pipelines",
+    "Data quality & monitoring",
+    "SQL",
+    "Python",
+    "GA4",
+    "Marketo",
+    "HubSpot",
+    "Media mix modeling",
+    "Executive storytelling",
+    "Tableau",
+    "Power BI"
+  ]
+}

@@ -1,0 +1,199 @@
+{
+  "slug": "directive-associate-director-marketing-science-a7a8",
+  "company": "Directive",
+  "role": "Associate Director, Marketing Science",
+  "jobUrl": "https://jobs.ashbyhq.com/directive/04c6a1a8-22d2-4f53-b99f-1b6def7022dc",
+  "created": "2026-11-21",
+  "headline": "Measurement a B2B CMO and CFO can act on: clean CRM data, a mix model, tests agreed in advance, and a monthly story about revenue.",
+  "pitch": "I'm a marketing measurement practitioner who fixes the data first, then models it, then tells leaders plainly what it can and can't support. At flyExclusive I own the whole chain: Google Tag Manager, Meta Conversions API and Google Ads conversion tracking, offline conversion uploads from the CRM, and HubSpot data governance, all feeding attribution and leadership dashboards. At TRANZACT I ran multi-touch attribution, paid-media forecasting and an A/B testing program with a 50% win rate. On my portfolio I've built a media mix model on data with a known answer, and an attribution case study that calibrates every model with lift tests before moving budget. SQL and Python daily, AI tools daily, M.S. in Data Science.",
+  "requirements": [
+    {
+      "need": "Measurement you owned that changed a budget decision",
+      "evidence": "At TRANZACT I ran multi-touch attribution and paid-media forecasting with commercial and finance leadership, and those recommendations guided digital investment decisions. At flyExclusive I re-forecast H2 2026 sales in the financial plan; actuals have tracked much closer to my revision than to the original plan. I also manage about $300K a month of digital ad spend through an outside agency.",
+      "strength": "direct",
+      "proof": null
+    },
+    {
+      "need": "Hands-on marketing mix modeling (Meridian, Robyn, PyMC-Marketing or similar)",
+      "evidence": "I built a media mix model end to end on my portfolio: weekly spend shaped for carryover and diminishing returns, a regression with seasonality, carryover settings chosen per channel, then budget guidance capped per channel. It runs on made-up data with a known answer, so you can see it recovers each channel's true effect within 12% and where its biggest miss is. I kept it to plain regression so leaders can follow it; moving to Meridian's Bayesian version with priors and test calibration is the next step, not a new idea.",
+      "strength": "adjacent",
+      "proof": {
+        "label": "Media Mix Model",
+        "href": "/#/project/mmm"
+      }
+    },
+    {
+      "need": "Designing and reading incrementality tests with decision rules agreed in advance",
+      "evidence": "At TRANZACT I built and ran a structured A/B testing framework for segmentation and campaigns (50% win rate, 30% CTR lift). My Attribution to Ad Spend case study calibrates attribution with geo holdouts and conversion-lift studies before any budget moves, and moves money in capped steps. I haven't yet sized a B2B target-account holdout against break-even; that's the part of this role I'd learn first.",
+      "strength": "adjacent",
+      "proof": {
+        "label": "From Attribution to Ad Spend",
+        "href": "/#/project/attribution"
+      }
+    },
+    {
+      "need": "Measuring B2B outcomes from a CRM (Salesforce or HubSpot) with long cycles and low weekly volume",
+      "evidence": "I've used every hub in HubSpot Enterprise and run flyExclusive's lifecycle stages, lead routing and pipeline on it. Private aviation sales are high-value and low-volume, so weekly conversion counts are small and noisy. My Lead Scoring and Pipeline Forecast case studies are built on B2B-style CRM data with known answers.",
+      "strength": "direct",
+      "proof": {
+        "label": "Pipeline Health and Forecast",
+        "href": "/#/project/pipeline-forecast"
+      }
+    },
+    {
+      "need": "Directing tracking and CRM fixes: conversion tracking, UTM and click IDs, lead source, stages, integrations",
+      "evidence": "I implemented flyExclusive's Google Tag Manager tracking, Meta Pixel and server-side Conversions API, Google Ads conversion tracking, and offline conversion uploads of qualified leads and closed sales. I consolidated about 300 CRM properties to 100 governed ones with deduplication and MDM. My live UTM Journey Tracker captures UTMs and click IDs, validates every tag against a taxonomy, and counts bad tags by rule.",
+      "strength": "direct",
+      "proof": {
+        "label": "UTM Journey Tracker",
+        "href": "/#/project/utm-journeys"
+      }
+    },
+    {
+      "need": "Strong Python and SQL, shaping weekly data from ad platforms, CRM and web analytics",
+      "evidence": "SQL daily for years (window functions, ETL) and Python (pandas, scikit-learn, XGBoost, PyTorch). I build and run the ETL and daily jobs on Azure at flyExclusive and did the same on Databricks at TRANZACT, joining web, CRM and ad-platform data.",
+      "strength": "direct",
+      "proof": null
+    },
+    {
+      "need": "Telling a clear story to a marketing leader or CFO, including when the data can't support the answer",
+      "evidence": "When sales leadership wanted to email the biggest list possible despite a \"Bad\" sender reputation, I made the data case for engaged, opted-in contacts only; open rates doubled. My Media Mix Model page names its own biggest miss and says to confirm it with a lift test before moving money.",
+      "strength": "direct",
+      "proof": null
+    },
+    {
+      "need": "AI-forward: uses AI tools daily and checks every output",
+      "evidence": "I build with Claude Code and MCP servers daily. In production I run an LLM enrichment pipeline over about 500,000 CRM records and AI proposal tools for sales; my Resume Chat has an automated eval harness that checks answers stay grounded and refuses out-of-scope questions. At TRANZACT I worked under HIPAA, deciding what data could be used and what had to be anonymized.",
+      "strength": "direct",
+      "proof": {
+        "label": "Resume Chat",
+        "href": "/#/project/resume-chat"
+      }
+    },
+    {
+      "need": "Some management: a small team, mentoring or directing specialists",
+      "evidence": "Interim manager of flyExclusive's ~20-person retail sales team since May 2026. I direct the outside agency that runs all digital ad buying, and onboarded 10 reps and 5 marketers to HubSpot.",
+      "strength": "direct",
+      "proof": null
+    }
+  ],
+  "featured": [
+    {
+      "title": "Media Mix Model",
+      "blurb": "Carryover, diminishing returns and a regression split into baseline and channels, checked against a known answer, then capped budget guidance.",
+      "href": "/#/project/mmm"
+    },
+    {
+      "title": "From Attribution to Ad Spend",
+      "blurb": "Attribution models side by side, calibrated with lift tests, and budget moved toward the lowest marginal cost per incremental customer.",
+      "href": "/#/project/attribution"
+    },
+    {
+      "title": "UTM Journey Tracker — live",
+      "blurb": "Tracking fixed at the source: UTM and click-ID capture, server-side validation and dedupe, and a data-quality report counted by rule.",
+      "href": "/#/project/utm-journeys"
+    }
+  ],
+  "experience": [
+    {
+      "org": "flyExclusive",
+      "role": "Senior Manager, Marketing Insights & CRM Analytics",
+      "dates": "Nov 2025 – Present",
+      "bullets": [
+        "Implemented conversion tracking (GTM, Meta Pixel and server-side CAPI, Google Ads) and offline conversion uploads of qualified leads and closed sales.",
+        "Built attribution frameworks and leadership dashboards connecting marketing to acquisition and revenue; manage ~$300K/month of digital spend through an agency.",
+        "Re-forecast H2 2026 sales in the financial plan; actuals have tracked much closer to the revision than to the original plan.",
+        "Consolidated ~300 HubSpot properties to 100 governed fields with deduplication and MDM; interim manager of the ~20-person retail sales team.",
+        "Built an LLM pipeline over ~500K CRM records powering lead scoring (150% better response rate)."
+      ]
+    },
+    {
+      "org": "TRANZACT",
+      "role": "Sr. Data Analyst, CRM",
+      "dates": "May 2022 – Nov 2025",
+      "bullets": [
+        "Ran multi-touch attribution and paid-media forecasting with commercial and finance leadership; recommendations guided digital investment.",
+        "Built and ran a structured A/B testing program: 50% win rate, 30% CTR improvement.",
+        "Built CRM-to-ESP integrations in SQL and REST APIs and decided, under HIPAA, what data could be used for analytics."
+      ]
+    },
+    {
+      "org": "American Kennel Club",
+      "role": "Email Marketing Associate",
+      "dates": "Apr 2021 – May 2022",
+      "bullets": [
+        "Built Tableau-driven audience insights and automated customer journeys with dynamic, segment-driven content."
+      ]
+    },
+    {
+      "org": "OnPoint",
+      "role": "Marketing Manager",
+      "dates": "Oct 2020 – Apr 2021",
+      "bullets": [
+        "Led lifecycle strategy and targeting across email and paid social, aligning C-suite stakeholders on data-driven execution."
+      ]
+    }
+  ],
+  "plan": [
+    {
+      "phase": "Days 1–30 · One client's data, honestly assessed",
+      "items": [
+        "Take one large client and audit its CRM, tracking and ad data: what can be measured now, later, or only after fixes.",
+        "Agree the one outcome the model predicts (e.g. sales-qualified pipeline) with the client's ops team, written down once.",
+        "Direct the first tracking and CRM fixes and confirm each one in the data before trusting it."
+      ]
+    },
+    {
+      "phase": "Days 31–60 · First model and first story",
+      "items": [
+        "Build the client's first Meridian model, with back tests and diagnostics, and plain scenario guidance on where the next dollar goes.",
+        "Write and present the first monthly Revenue Narrative with the account director.",
+        "Design the first incrementality test, sized against break-even, with the decision each result triggers agreed in advance."
+      ]
+    },
+    {
+      "phase": "Days 61–90 · Repeatable",
+      "items": [
+        "Feed the first test result back into the model and show the client what changed.",
+        "Write down the data-assessment checklist and model review standard so the next client starts faster.",
+        "Work with engineering so the method runs in Stratos, not in a notebook."
+      ]
+    }
+  ],
+  "resume": {
+    "title": "Marketing Science & Measurement",
+    "summary": "Marketing measurement practitioner with 6 years in attribution, testing and CRM data. At flyExclusive, owns tracking, offline conversions, HubSpot governance and attribution end to end; at TRANZACT, ran multi-touch attribution, paid-media forecasting and an A/B program with a 50% win rate. Builds media mix models and lift-test plans in Python and SQL; M.S. in Data Science.",
+    "skillGroups": [
+      {
+        "label": "Measurement",
+        "items": "Media mix modeling, incrementality and lift testing, A/B testing, multi-touch attribution, forecasting, B2B CRM measurement, Google Tag Manager, GA4, server-side tracking (Meta CAPI), offline conversions, UTM and click-ID taxonomy, HubSpot Enterprise"
+      },
+      {
+        "label": "Data & AI",
+        "items": "Python (pandas, scikit-learn, XGBoost), SQL, Databricks, Azure, Postgres, ETL, LLM pipelines, Claude Code, executive and CFO-level reporting"
+      }
+    ],
+    "projectsTitle": "Featured Projects",
+    "projects": [
+      "media-mix-model",
+      "attribution-to-ad-spend"
+    ]
+  },
+  "skills": [
+    "Media mix modeling",
+    "Incrementality testing",
+    "Multi-touch attribution",
+    "B2B CRM measurement",
+    "HubSpot",
+    "Google Tag Manager",
+    "GA4",
+    "Server-side tracking",
+    "Python",
+    "SQL",
+    "A/B testing",
+    "Forecasting",
+    "Executive storytelling",
+    "AI tools",
+    "Data quality"
+  ]
+}

@@ -1,0 +1,193 @@
+{
+  "slug": "lenovo-forward-deployed-engineer-marketing-sale-ca4e",
+  "company": "Lenovo",
+  "role": "Forward Deployed Engineer, Marketing & Sales AI Transformation",
+  "jobUrl": "https://jobs.lenovo.com/en_US/careers/JobDetail?jobId=80016",
+  "created": "2026-11-21",
+  "headline": "AI built inside Marketing and Sales, from lead to quote, and measured by the commercial KPIs it moves.",
+  "pitch": "I'm the person a sales team already treats as its embedded AI builder. At flyExclusive I report to the Chief Commercial Officer and ship AI into the commercial workflow: an LLM pipeline wired into the CRM that enriched about 500,000 records and drives lead scoring, AI proposal and agreement tools that save reps 1 to 2 hours per lead, a competitive-pricing app that set our 2026 pricing tables, and a conversational reporting tool the executive team uses. Since May 2026 I've also run the ~20-person retail sales team, so I see adoption from the user's side. I write a requirements doc before every build, ship in short iterations, and drive adoption through biweekly office hours. I live in Raleigh, minutes from Morrisville.",
+  "requirements": [
+    {
+      "need": "Proven delivery of AI or automation solutions in business settings, with measurable outcomes and adoption",
+      "evidence": "At flyExclusive: an autonomous LLM enrichment pipeline over about 500,000 CRM records (personalized outreach got a 150% better response rate), AI proposal and agreement tools that save reps 1 to 2 hours per lead, and conversational reporting used by the entire executive team and sales team. I replaced Tableau and Airtable with tools I built, removing those licenses.",
+      "strength": "direct",
+      "proof": null
+    },
+    {
+      "need": "Strong knowledge of LLMs, prompt engineering, RAG and agent-based systems",
+      "evidence": "Resume Chat on this site is a retrieval-augmented assistant with an automated eval harness for grounding and refusals. ChefAI is a LangGraph agent with a conditional router and LLM-based structured extraction. My M.S. capstone ran a local quantized LLM with a rules-based fallback. I build daily with Claude Code and MCP servers.",
+      "strength": "direct",
+      "proof": {
+        "label": "Resume Chat (RAG)",
+        "href": "/#/project/resume-chat"
+      }
+    },
+    {
+      "need": "Embed with Marketing and Sales to map workflows across lead generation, pipeline, pricing and quoting, and find high-value AI use cases",
+      "evidence": "I've built the lead-to-quote path at flyExclusive: website quote requests flowing into the CRM, lead routing by product expertise, lead scoring, pipeline reviews I run as interim sales manager, a competitive-pricing app that informed the 2026 pricing tables, concession analytics on contract discounts, and proposal and agreement tools. Every build starts with a written requirements document and sign-off.",
+      "strength": "direct",
+      "proof": {
+        "label": "Lead Scoring and Routing",
+        "href": "/#/project/lead-scoring"
+      }
+    },
+    {
+      "need": "Integration with enterprise platforms: CRM, ERP, CPQ, APIs",
+      "evidence": "HubSpot Enterprise across every hub; CRM and ESP integrations over SQL and JSON REST APIs (Iterable at TRANZACT); Stripe Billing; a Plaid integration and a billing integration into the CRM and mobile app in progress; ETL and daily jobs on Azure. My proposal tools play the role of a lightweight CPQ. I haven't worked in SAP or a named CPQ product.",
+      "strength": "direct",
+      "proof": null
+    },
+    {
+      "need": "Adoption and change management with business stakeholders",
+      "evidence": "I onboarded 10 sales reps and 5 marketers to HubSpot and run biweekly office hours: a planned lesson, then open Q&A. That is how the AI tools reached daily use. I won the case for emailing only engaged, opted-in contacts over sales leadership's preference for a bigger list; open rates doubled.",
+      "strength": "direct",
+      "proof": null
+    },
+    {
+      "need": "Transformation governance, KPIs, ROI tracking, dashboards and steering updates",
+      "evidence": "I present build priorities to the Chief Commercial Officer monthly, run work in Microsoft Planner with named reviewers and deadlines, own a ~$500K-a-year tools budget, and built the leadership dashboards. My H2 2026 sales re-forecast has tracked actuals much closer than the original plan.",
+      "strength": "direct",
+      "proof": {
+        "label": "Pipeline Health and Forecast",
+        "href": "/#/project/pipeline-forecast"
+      }
+    },
+    {
+      "need": "Background in commercial transformation, pricing or sales enablement",
+      "evidence": "Competitive-pricing app behind the 2026 pricing tables, concession analytics for contract approvals, AI proposal tools, and interim leadership of a ~20-rep team doing about $10M a month.",
+      "strength": "direct",
+      "proof": null
+    },
+    {
+      "need": "Microsoft AI stack: Copilot Studio, Azure OpenAI, M365, Power Platform",
+      "evidence": "I run data jobs on Azure and work in Microsoft 365 and Planner daily, and I've built LLM apps on hosted APIs. I haven't built in Copilot Studio or Power Platform; the patterns (RAG, tool-calling agents, connectors to CRM) are the ones I already ship, so I'd ramp on the Microsoft tooling first.",
+      "strength": "building",
+      "proof": null
+    },
+    {
+      "need": "5+ years in software engineering, applied AI or solutions engineering",
+      "evidence": "About six years in marketing and commercial data, building pipelines and integrations in Python and SQL the whole way, and shipping LLM systems in production since 2025. M.S. in Data Science. My title has been analytics rather than engineering, but the job has been building and running production systems for commercial teams.",
+      "strength": "adjacent",
+      "proof": null
+    }
+  ],
+  "featured": [
+    {
+      "title": "Resume Chat",
+      "blurb": "Retrieval-augmented generation with an automated eval harness for grounding and out-of-scope refusals, server-side so keys never reach the browser.",
+      "href": "/#/project/resume-chat"
+    },
+    {
+      "title": "Lead Scoring and Routing",
+      "blurb": "Which leads sales calls first and who calls them, scored with readable points and routed by product, on data with a known answer.",
+      "href": "/#/project/lead-scoring"
+    },
+    {
+      "title": "ChefAI",
+      "blurb": "A LangGraph agent: a router that checks state each turn, LLM structured extraction, and follow-up intent handling.",
+      "href": "/#/project/chefai"
+    }
+  ],
+  "experience": [
+    {
+      "org": "flyExclusive",
+      "role": "Senior Manager, Marketing Insights & CRM Analytics",
+      "dates": "Nov 2025 – Present",
+      "bullets": [
+        "Built an LLM enrichment pipeline wired into the CRM over ~500K records, powering lead scoring and personalized outreach (150% better response rate).",
+        "Shipped AI proposal and agreement tools that save reps 1–2 hours per lead, and conversational reporting used by the full executive and sales teams.",
+        "Built a Python competitive-pricing app that informed the 2026 pricing tables; run concession analytics on contract discounts.",
+        "Interim manager of the ~20-person retail sales team (~$10M/month); drove adoption with onboarding and biweekly office hours.",
+        "Replaced Tableau and Airtable with in-house tools; integrate HubSpot, Stripe Billing and Azure ETL; report priorities to the CCO monthly."
+      ]
+    },
+    {
+      "org": "TRANZACT",
+      "role": "Sr. Data Analyst, CRM",
+      "dates": "May 2022 – Nov 2025",
+      "bullets": [
+        "Engineered CRM-to-ESP integrations with SQL and JSON REST APIs that powered 10+ lifecycle campaigns.",
+        "Built forecasting and attribution models with commercial and finance leadership; ran an A/B program with a 50% win rate.",
+        "Ran ETL and daily data jobs on Databricks under HIPAA data rules."
+      ]
+    },
+    {
+      "org": "American Kennel Club",
+      "role": "Email Marketing Associate",
+      "dates": "Apr 2021 – May 2022",
+      "bullets": [
+        "Automated customer journeys with dynamic, segment-driven content and built Tableau audience insights."
+      ]
+    },
+    {
+      "org": "OnPoint",
+      "role": "Marketing Manager",
+      "dates": "Oct 2020 – Apr 2021",
+      "bullets": [
+        "Led lifecycle strategy and targeting across email and paid social, aligning C-suite stakeholders on data-driven execution."
+      ]
+    }
+  ],
+  "plan": [
+    {
+      "phase": "Days 1–30 · Embed and map",
+      "items": [
+        "Sit with Marketing and Sales teams across Market-to-Opportunity and Quote-to-Cash and map where time and deals are lost.",
+        "Rank AI use cases by commercial KPI impact and effort, and agree the first one with the SSG transformation leads.",
+        "Get access and a working sandbox in Copilot Studio, Azure OpenAI and the CRM and CPQ systems."
+      ]
+    },
+    {
+      "phase": "Days 31–60 · Ship the first use case",
+      "items": [
+        "Build the first solution in sprints (for example quote drafting or pipeline risk flags), integrated with CRM and CPQ, with human review where accuracy matters.",
+        "Set its baseline and KPI (cycle time, conversion, hours saved) before launch.",
+        "Pilot with one sales team and run weekly feedback sessions."
+      ]
+    },
+    {
+      "phase": "Days 61–90 · Adopt and scale",
+      "items": [
+        "Report results into the weekly review and SteerCo with ROI against the baseline.",
+        "Roll out to more teams with training and office hours, and fold feedback into the next sprint.",
+        "Start the second use case from the ranked list."
+      ]
+    }
+  ],
+  "resume": {
+    "title": "Applied AI for Marketing & Sales",
+    "summary": "Applied AI builder embedded in a commercial team: 6 years in marketing and sales data, shipping LLM systems in production since 2025. At flyExclusive, built a CRM-integrated LLM pipeline over ~500K records, AI proposal tools saving reps 1–2 hours per lead, and a pricing app behind 2026 pricing, and runs the 20-rep sales team. Python, SQL, RAG and agents; M.S. in Data Science.",
+    "skillGroups": [
+      {
+        "label": "Applied AI",
+        "items": "LLM applications, RAG, agentic workflows (LangGraph), prompt design, structured extraction, eval harnesses, Claude Code with MCP, local LLM deployment, adoption and change enablement"
+      },
+      {
+        "label": "Commercial Systems",
+        "items": "HubSpot Enterprise, CRM integrations and REST APIs, Stripe Billing, Azure, Databricks, Postgres, Python, SQL, lead scoring and routing, pricing analytics, sales forecasting"
+      }
+    ],
+    "projectsTitle": "Featured Projects",
+    "projects": [
+      "resume-chat",
+      "chefai"
+    ]
+  },
+  "skills": [
+    "LLM applications",
+    "RAG",
+    "Agentic AI",
+    "CRM integration",
+    "Sales & pricing workflows",
+    "Adoption & enablement",
+    "Python",
+    "SQL",
+    "HubSpot",
+    "Azure",
+    "REST APIs",
+    "Lead scoring",
+    "Forecasting",
+    "KPI & ROI tracking",
+    "Prompt engineering"
+  ]
+}
