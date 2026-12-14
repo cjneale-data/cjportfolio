@@ -276,6 +276,7 @@ Rules for editing:
 ### Skills — data engineering and systems
 - SQL (daily for years; window functions), Python (pandas, scikit-learn), Databricks, Azure, BigQuery, PostgreSQL (Neon), ETL and scheduled daily jobs, REST APIs (JSON; Flask), data pipelines and integrations
 - CRM/CDP architecture (has used a CDP), HubSpot Enterprise (every hub in the Enterprise package; governance, architecture, user onboarding), Marketo, Iterable, Master Data Management, identity resolution, deduplication, data hygiene
+- Microsoft 365 automation: Power Automate and SharePoint (hands-on); Microsoft Planner for task management
 - Billing and payments: Stripe Billing; Plaid integration (in progress)
 - GTM tool consolidation: replaced Tableau and Airtable; leading a HubSpot-to-internal-tool replacement
 

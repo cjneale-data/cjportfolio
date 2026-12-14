@@ -1,0 +1,240 @@
+{
+  "slug": "metlife-director-revops-analytics-02e7",
+  "company": "MetLife",
+  "role": "Director RevOps Analytics",
+  "jobUrl": "https://www.metlifecareers.com/en_US/ml/JobDetail?jobId=21892",
+  "created": "2026-12-14",
+  "headline": "One set of sales numbers for Regional Business that reps, RVPs, Finance, and the head of sales all trust, from clean pipeline data to forecasts and scoring models that work.",
+  "pitch": "I build the sales data, metric definitions, and forecasts a sales organization runs on, and I've managed a sales team that uses them. At flyExclusive I own the CRM data model and governance, I re-forecast sales for the second half of 2026 (actuals have tracked much closer to my projections than to the original plan), and the conversational reporting I built is used by the whole executive team and sales team. I've also run the retail sales team as interim manager: about 20 reps and roughly $10M in sales a month. I act as the business owner for scoring models, writing the requirements before every build and judging the result, and I build with AI and agentic tools daily. Before that I spent three and a half years at TRANZACT, an insurance company, on sales performance, attribution, and forecasting with commercial and finance leadership.",
+  "requirements": [
+    {
+      "need": "Own one consistent set of reports and metric definitions for account executives, regional directors, RVPs, and the head of sales, including new sale and renewal projections",
+      "evidence": "At flyExclusive I redesigned the retail performance dashboards and built conversational reporting (ask a question, get the answer from governed data) that the entire executive leadership team and sales team use. At the start of H2 2026 I revised the financial plan with new sales projections for the rest of the year, and actuals have tracked much closer to my projections than to the original plan. I haven't yet owned renewal projections specifically; at MetLife I'd define them alongside new sale, with Finance, before anything goes on a dashboard.",
+      "strength": "direct",
+      "proof": null
+    },
+    {
+      "need": "Analyze pipeline coverage, conversion, deal velocity, and deal health; set the clean-pipeline standard and explain missed forecasts",
+      "evidence": "I re-forecast flyExclusive's H2 2026 sales and run the sales team those numbers are for. The Pipeline Health case study on this site shows my method: four hygiene checks (close date passed, no activity in 30+ days, stuck in stage, close date pushed repeatedly), stage-weighted win rates, and a discount on flagged deals. On a made-up quarter, adding up the pipeline overshoots by 379%, a plain stage-weighted forecast by 45%, and the hygiene-adjusted forecast lands within 2%. That gap is how a missed forecast gets explained.",
+      "strength": "direct",
+      "proof": {
+        "label": "Pipeline health and forecast",
+        "href": "/#/project/pipeline-forecast"
+      }
+    },
+    {
+      "need": "Oversee data accuracy and the sales data model: record-matching rules, data-source fitness, change control",
+      "evidence": "I led flyExclusive's CRM transformation: governance (properties, required fields, ownership rules, lifecycle stages), deduplication workflows, identity resolution, and Master Data Management for one source of truth. I consolidated about 300 contact properties to about 100 governed ones and cleaned a 500,000-contact list to about 85,000 usable records. At TRANZACT I decided, under HIPAA, which health data could be used for analytics and what had to be anonymized. The CRM Cleanup case study shows my matching rules: strict, in order, because a wrong merge is worse than a missed one.",
+      "strength": "direct",
+      "proof": {
+        "label": "Record-matching rules",
+        "href": "/#/project/crm-cleanup"
+      }
+    },
+    {
+      "need": "Business owner for sales scoring and prediction models: define the problem, factors and weights, requirements, and judge whether the model works",
+      "evidence": "I built flyExclusive's lead-scoring model, which prioritizes high-value accounts, on an LLM enrichment pipeline that has enriched about 500,000 CRM records. I write a requirements document and get sign-off before every build. The Lead Scoring case study shows how I set factors and weights (each signal earns the points it adds to the close rate) and how I judge the result on leads the model never saw: the top 20% by score holds 51% of deals, against 59% for a perfect score. I chose points over a black-box model because reps trust a score they can read.",
+      "strength": "direct",
+      "proof": {
+        "label": "Scoring factors and weights",
+        "href": "/#/project/lead-scoring"
+      }
+    },
+    {
+      "need": "Hands-on use of AI tools, including applied and agentic approaches; define and evaluate predictive models",
+      "evidence": "I build with agentic coding tools daily (Claude Code with MCP servers), and I replaced Tableau and Airtable at flyExclusive with tools I built that way. In production: the LLM enrichment and scoring pipeline (personalized emails got a 150% better response rate) and AI proposal and agreement tools. I have an M.S. in Data Science, and I evaluate models offline against held-out or hand-labeled data before trusting them.",
+      "strength": "direct",
+      "proof": {
+        "label": "Grounded AI with an eval harness",
+        "href": "/#/project/resume-chat"
+      }
+    },
+    {
+      "need": "Measure RevOps effectiveness: deal cycle time, win rate, seller admin workload, and adoption of new tools and AI agents against a baseline",
+      "evidence": "My AI proposal and agreement tools save flyExclusive's sellers 1 to 2 hours per lead, and I drive adoption of new systems and AI tools through biweekly office hours with the sales team. At TRANZACT I ran a structured A/B testing program (50% win rate, 30% CTR improvement), so measuring against a baseline is habit. I haven't yet run a formal RevOps scorecard covering cycle time and win rate; that's the first thing I'd stand up here.",
+      "strength": "adjacent",
+      "proof": null
+    },
+    {
+      "need": "Strong executive communication; influence across functions without direct authority",
+      "evidence": "I present build priorities to flyExclusive's Chief Commercial Officer monthly. When our email domain was rated \"Bad\" and sales leadership wanted to send to the largest list possible, I made the case for trimming it to engaged, opted-in contacts and won; open rates doubled. At TRANZACT I turned forecasting and attribution into recommendations for commercial and finance leadership, and delivered analytics to the insurance carriers we partnered with.",
+      "strength": "direct",
+      "proof": null
+    },
+    {
+      "need": "5+ years of financial services or insurance operations experience, including setting analytics strategy tied to measurable outcomes",
+      "evidence": "Six years in marketing and data roles that connect activity to revenue, including three and a half at TRANZACT, a direct-to-consumer health and Medicare insurance company, working with commercial and finance leadership and the carriers. My insurance time is in sales and marketing analytics rather than insurance operations, and not in group benefits.",
+      "strength": "adjacent",
+      "proof": {
+        "label": "Full resume",
+        "href": "/#/resume"
+      }
+    },
+    {
+      "need": "Advanced proficiency with CRM tools and with BI and data tools (Power BI, SQL); strong data modeling and multi-source matching and cleaning",
+      "evidence": "HubSpot Enterprise across every hub, SQL daily for years, Power BI and Tableau, Python, and the ETL and daily data jobs on Azure (flyExclusive) and Databricks (TRANZACT). Multi-source matching is the CRM Cleanup case study: 707 records from three sources reduced to 378 with zero wrong merges.",
+      "strength": "direct",
+      "proof": {
+        "label": "Multi-source matching",
+        "href": "/#/project/crm-cleanup"
+      }
+    },
+    {
+      "need": "Microsoft Fabric and Cognos",
+      "evidence": "I haven't used either. Fabric is Microsoft's lakehouse and Power BI platform on Azure; I build on Azure today and ran a Databricks lakehouse at TRANZACT, so the concepts carry over. I'd learn MetLife's Fabric and Cognos setup by rebuilding one existing report in each during my first month.",
+      "strength": "building",
+      "proof": null
+    },
+    {
+      "need": "Working knowledge of Python and the Microsoft 365 stack (Power Automate, SharePoint, Microsoft Graph API) for scripting, matching logic, and automation",
+      "evidence": "Python for pipelines, apps, and models (pandas, scikit-learn), including a competitive-pricing app that set flyExclusive's 2026 pricing tables. Hands-on with Power Automate and SharePoint, and I run project work in Microsoft Planner. I haven't called the Graph API directly, but I've built many REST API integrations.",
+      "strength": "direct",
+      "proof": null
+    },
+    {
+      "need": "Prior experience with Salesforce or Alteryx",
+      "evidence": "My CRM depth is HubSpot Enterprise: architecture, governance, lead routing, and onboarding 10 sales reps and 5 marketers. The concepts (objects, ownership, stages, validation, dedup) map directly to Salesforce, though I haven't administered it.",
+      "strength": "adjacent",
+      "proof": null
+    },
+    {
+      "need": "Group benefits background, including Regional Business pipeline, renewal, and sales data",
+      "evidence": "An honest gap. I know insurance sales data from TRANZACT (individual health and Medicare) but not group benefits. I'd close it by sitting in on Regional Business pipeline and renewal reviews with RVPs and Underwriting in my first weeks, and by mapping how a case moves from quote to sold to renewed in the data.",
+      "strength": "building",
+      "proof": null
+    },
+    {
+      "need": "Bachelor's degree; preferred quantitative or advanced degree",
+      "evidence": "M.S. in Data Science (Eastern University, 2025) and a B.A. in Psychology with a statistics focus (NC State, 2018).",
+      "strength": "direct",
+      "proof": null
+    }
+  ],
+  "featured": [
+    {
+      "title": "Pipeline Health and Forecast",
+      "blurb": "A clean-pipeline standard in four checks, stage-weighted win rates, and a forecast that discounts deals gone quiet. On a made-up quarter it lands within 2% of what closed, against +45% for a plain stage-weighted forecast.",
+      "href": "/#/project/pipeline-forecast"
+    },
+    {
+      "title": "Lead Scoring and Routing",
+      "blurb": "What a business owner of a scoring model decides: the factors, their weights, and the test of whether it works on leads it never saw. Includes the routing rule I built at flyExclusive.",
+      "href": "/#/project/lead-scoring"
+    },
+    {
+      "title": "CRM Cleanup and Enrichment",
+      "blurb": "Record-matching rules for data from several sources: standardize, match with strict rules in order, merge, enrich. 329 of 330 duplicates found with zero wrong merges.",
+      "href": "/#/project/crm-cleanup"
+    }
+  ],
+  "experience": [
+    {
+      "org": "flyExclusive",
+      "role": "Senior Manager, Marketing Insights & CRM Analytics",
+      "dates": "Nov 2025 – Present",
+      "bullets": [
+        "Interim manager of the retail sales team (~20 reps, ~$10M in monthly sales) alongside the CRM role; present priorities to the Chief Commercial Officer monthly.",
+        "Revised the H2 2026 financial plan with new sales projections; actuals have tracked far closer to them than to the original plan.",
+        "Led a HubSpot Enterprise data model overhaul (governance, deduplication, Master Data Management): ~300 contact properties cut to ~100 governed ones; a 500K-contact list cleaned to ~85K usable records.",
+        "Built a lead-scoring model on an LLM enrichment pipeline covering ~500K CRM records, plus product-based lead routing; personalized outreach drew a 150% higher response rate.",
+        "Built conversational reporting used by the full executive and sales teams, and AI proposal tools saving sellers 1–2 hours per lead; drive adoption through biweekly office hours."
+      ]
+    },
+    {
+      "org": "TRANZACT",
+      "role": "Sr. Data Analyst, CRM",
+      "dates": "May 2022 – Nov 2025",
+      "bullets": [
+        "Partnered with commercial and finance leadership at a health and Medicare insurance company on sales performance, attribution, and forecasting models that guided investment and field-activity planning.",
+        "Delivered analytics to partner carriers; governed health data under HIPAA; built ETL and daily jobs on Databricks.",
+        "Ran a structured A/B testing program: 50% test win rate and a 30% CTR improvement."
+      ]
+    },
+    {
+      "org": "American Kennel Club",
+      "role": "Email Marketing Associate",
+      "dates": "Apr 2021 – May 2022",
+      "bullets": [
+        "Built Tableau-driven audience insights and automated customer journeys with segment-driven content."
+      ]
+    },
+    {
+      "org": "OnPoint",
+      "role": "Marketing Manager",
+      "dates": "Oct 2020 – Apr 2021",
+      "bullets": [
+        "Led lifecycle strategy and targeting across email and paid social, aligning C-suite stakeholders."
+      ]
+    }
+  ],
+  "plan": [
+    {
+      "phase": "Days 1–30 · Learn the business and the data",
+      "items": [
+        "Meet account executives, regional directors, RVPs, the head of sales, Finance, Underwriting, Service, and Sales Technology; list every report each one uses, rebuilds by hand, or argues about.",
+        "Map how a Regional Business case moves from opportunity to sold to renewed across Salesforce and the other sources, and where records fail to match.",
+        "Rebuild one existing report in Power BI/Fabric and one in Cognos to learn the stack, and write down every metric whose definition differs between teams."
+      ]
+    },
+    {
+      "phase": "Days 31–60 · One set of definitions and a clean pipeline",
+      "items": [
+        "Publish one metric dictionary (pipeline coverage, conversion, deal velocity, win rate, new sale and renewal projections) agreed with Finance and sales leadership, and hand Sales Technology the spec for the dashboards.",
+        "Set the clean-pipeline standard: a short list of hygiene checks (stale close dates, no activity, stuck in stage, repeated pushes) reviewed weekly by region.",
+        "Agree record-matching rules and change control with the Regional Technical Consultants and Salesforce team, so a field or definition only changes through one process."
+      ]
+    },
+    {
+      "phase": "Days 61–90 · Forecasts, models, and proof it works",
+      "items": [
+        "Ship a hygiene-adjusted forecast and a monthly missed-forecast review that explains each gap by cause.",
+        "Write the requirements for the first scoring or prediction model (problem, factors, weights, success test on held-out deals) and judge the build against it.",
+        "Baseline cycle time, win rate, seller admin hours, and tool and AI-agent adoption, so every RevOps change after this is measured against a before."
+      ]
+    }
+  ],
+  "resume": {
+    "title": "Revenue Operations Analytics, Sales Forecasting & CRM Data",
+    "summary": "Sales and CRM analytics leader: 6 years connecting sales and marketing to revenue, 3.5 of them in insurance. At flyExclusive, owns the CRM data model, re-forecast H2 2026 sales, built lead scoring, and manages a ~20-rep sales team on an interim basis. Builds with AI and agentic tools daily; M.S. in Data Science.",
+    "skillGroups": [
+      {
+        "label": "RevOps Analytics",
+        "items": "Sales forecasting, pipeline analytics and hygiene, metric definitions, lead scoring and routing, sales team leadership, executive reporting, concession analytics, A/B testing"
+      },
+      {
+        "label": "CRM & Data",
+        "items": "SQL, Power BI, Tableau, Python (pandas, scikit-learn), HubSpot Enterprise, Master Data Management, record matching and deduplication, Azure, Databricks, ETL, REST APIs"
+      },
+      {
+        "label": "AI & Automation",
+        "items": "LLM pipelines on CRM data, agentic coding (Claude Code), model evaluation, conversational reporting, Power Automate, SharePoint"
+      }
+    ],
+    "projectsTitle": "Featured Projects",
+    "projects": [
+      "pipeline-forecast",
+      "lead-scoring-routing"
+    ]
+  },
+  "skills": [
+    "Sales forecasting",
+    "Pipeline analytics",
+    "Metric definitions",
+    "CRM data model governance",
+    "Record matching and deduplication",
+    "Lead scoring models",
+    "Power BI",
+    "SQL",
+    "Python",
+    "AI and agentic tools",
+    "Model evaluation",
+    "Executive reporting",
+    "Sales team leadership",
+    "Power Automate",
+    "SharePoint",
+    "HubSpot Enterprise",
+    "Azure",
+    "Databricks",
+    "A/B testing"
+  ]
+}
